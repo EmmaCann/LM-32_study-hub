@@ -148,6 +148,7 @@ export const simulationSchema = z
       'algoritmi-multipop',
       'algoritmi-order-statistic',
       'algoritmi-bst-cost',
+      'algoritmi-bst-operations',
       'algoritmi-triangulation',
       'algoritmi-rod',
       'algoritmi-matrix-intro',

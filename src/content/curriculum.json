@@ -2085,6 +2085,12 @@
           "simulationId": "matrici",
           "page": 13,
           "section": "Catene di matrici"
+        },
+        {
+          "topicId": "algoritmi-l06-rb-dinamica",
+          "simulationId": "bst",
+          "page": 16,
+          "section": "Alberi binari di ricerca"
         }
       ],
       "activities": [
@@ -2141,8 +2147,8 @@
         "id": "algoritmi-lezione-06-appunti",
         "title": "Appunti - Lezione 6 - Alberi rosso-neri e programmazione dinamica",
         "filename": "Appunti_Algoritmi_Lezione-06.pdf",
-        "fingerprint": "f93ff2ae0b4a1ffee5d41c8b335ac35f3db10fae73b7003352d13d18dcdd957d",
-        "pages": 16
+        "fingerprint": "ac717fd282db994e0359b57c75d2f84d584fb8885a2daf3d9302d971ff923670",
+        "pages": 20
       },
       "sections": [
         {
@@ -2184,6 +2190,11 @@
           "id": "sezione-8",
           "page": 13,
           "title": "Catene di matrici"
+        },
+        {
+          "id": "bst",
+          "page": 16,
+          "title": "Approfondimento sugli alberi binari di ricerca"
         }
       ]
     },

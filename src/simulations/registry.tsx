@@ -2,6 +2,7 @@
 import { AlgoritmiLesson7Lab } from './algoritmi-l07-lab';
 import { Lesson8Lab } from './algoritmi-l08-lab';
 import { Lesson9Lab } from './algoritmi-l09-lab';
+import { AlgoritmiBstLab } from './algoritmi-bst-lab';
 import { AlgoritmiLesson6Lab } from './algoritmi-l06-lab';
 import { AlgoritmiLesson5Lab } from './algoritmi-l05-lab';
 import { AosModulesLab } from './aos-modules-lab';
@@ -140,6 +141,7 @@ export function SimulationPlayer({ simulation: s }: { simulation: Simulation }) 
     return <Lesson9Lab id={s.id} title={s.title} mode={s.component === 'algoritmi-interval-search' ? 'interval' : 'btree'} />;
   if (s.component === 'algoritmi-huffman' || s.component === 'algoritmi-multipop' || s.component === 'algoritmi-order-statistic')
     return <Lesson8Lab id={s.id} title={s.title} mode={s.component === 'algoritmi-huffman' ? 'huffman' : s.component === 'algoritmi-multipop' ? 'multipop' : 'select'} />;
+  if (s.component === 'algoritmi-bst-operations') return <AlgoritmiBstLab title={s.title} />;
   if(s.component === 'algoritmi-matrix-dp' || s.component === 'algoritmi-lcs' || s.component === 'algoritmi-bst-cost' || s.component === 'algoritmi-triangulation') return <AlgoritmiLesson7Lab id={s.id} title={s.title} mode={s.component === 'algoritmi-matrix-dp' ? 'matrix' : s.component === 'algoritmi-lcs' ? 'lcs' : s.component === 'algoritmi-bst-cost' ? 'bst' : 'triangle'}/>;
   if(s.component === 'algoritmi-rb-insert' || s.component === 'algoritmi-rod' || s.component === 'algoritmi-matrix-intro') return <AlgoritmiLesson6Lab id={s.id} title={s.title} mode={s.component === 'algoritmi-rb-insert' ? 'rb' : s.component === 'algoritmi-rod' ? 'rod' : 'matrix'}/>;
   if(s.component === 'algoritmi-containers' || s.component === 'algoritmi-list' || s.component === 'algoritmi-hash') return <AlgoritmiLesson5Lab id={s.id} title={s.title} mode={s.component === 'algoritmi-containers' ? 'containers' : s.component === 'algoritmi-list' ? 'list' : 'hash'}/>;

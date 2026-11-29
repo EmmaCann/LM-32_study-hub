@@ -215,3 +215,18 @@ test('nuove lezioni AOS: appunti, sequenza IRQ e confronto delle deadline', asyn
     }
   }
 });
+
+test('Algoritmi 6: appunti BST e cancellazione di un nodo con due figli', async ({ page }) => {
+  await page.goto('/percorso/algoritmi-lezione-06');
+  await expect(page.locator('.desk-panel:not([hidden]) canvas')).toBeVisible({ timeout: 30000 });
+  await page.locator('.desk-tabs button').filter({ hasText: 'Laboratori' }).click();
+  await page.getByRole('button', { name: 'BST: ricerca, inserimento e cancellazione' }).click();
+  const lab = page.getByRole('region', { name: 'BST: ricerca, inserimento e cancellazione' });
+  await lab.getByRole('button', { name: 'Cancella' }).click();
+  await expect(lab.getByRole('status')).toContainText('Il successore 17 prende il posto di 15');
+  await expect(lab.getByText('3, 6, 7, 13, 17, 18, 20')).toBeVisible();
+  await lab.getByRole('spinbutton').fill('9');
+  await lab.getByRole('button', { name: 'Inserisci' }).click();
+  await lab.getByRole('button', { name: 'Cerca' }).click();
+  await expect(lab.getByRole('status')).toContainText('17 → 6 → 7 → 13 → 9');
+});

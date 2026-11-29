@@ -16,5 +16,11 @@
     "component": "algoritmi-matrix-intro",
     "title": "Matrici: due ordini di calcolo",
     "description": "Confronta intermedi e costi cambiando dimensioni e parentesi."
+  },
+  {
+    "id": "bst",
+    "component": "algoritmi-bst-operations",
+    "title": "BST: ricerca, inserimento e cancellazione",
+    "description": "Segui il cammino di ricerca e osserva i tre casi di cancellazione e la visita in ordine."
   }
 ]
