@@ -3011,7 +3011,20 @@
       "topicIds": [
         "algoritmi-l09-alberi"
       ],
-      "theory": [],
+      "theory": [
+        {
+          "topicId": "algoritmi-l09-alberi",
+          "simulationId": "intervalli",
+          "page": 2,
+          "section": "Cercare un’intersezione"
+        },
+        {
+          "topicId": "algoritmi-l09-alberi",
+          "simulationId": "btree",
+          "page": 7,
+          "section": "Create e Search"
+        }
+      ],
       "activities": [
         {
           "id": "confini",
@@ -3065,7 +3078,50 @@
           ]
         }
       ],
-      "sections": []
+      "sections": [
+        {
+          "id": "alberi-intervalli",
+          "title": "Alberi di intervalli",
+          "page": 1
+        },
+        {
+          "id": "intersezione",
+          "title": "Cercare un’intersezione",
+          "page": 2
+        },
+        {
+          "id": "accessi",
+          "title": "B-alberi e costo degli accessi a disco",
+          "page": 4
+        },
+        {
+          "id": "grado",
+          "title": "Definizione e grado minimo",
+          "page": 5
+        },
+        {
+          "id": "altezza",
+          "title": "Altezza di un B-albero",
+          "page": 6
+        },
+        {
+          "id": "ricerca",
+          "title": "Create e Search",
+          "page": 7
+        },
+        {
+          "id": "esercizi",
+          "title": "Esercizi",
+          "page": 9
+        }
+      ],
+      "document": {
+        "id": "algoritmi-lezione-09-appunti",
+        "title": "Appunti - Lezione 9 - Alberi di intervalli e B-alberi",
+        "filename": "Appunti_Algoritmi_Lezione-09.pdf",
+        "fingerprint": "e1c8797ebd0aeff5606c54820d401f7ea1245e308779ff0133b80189670ad1b5",
+        "pages": 9
+      }
     },
     {
       "id": "cpp-lezione-02",

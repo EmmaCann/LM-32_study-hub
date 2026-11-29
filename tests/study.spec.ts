@@ -17,7 +17,7 @@ test('lezione: PDF automatico, indice e cambio lezione senza caricamenti manuali
   expect(source.status()).toBe(200);
   expect(source.headers()['content-type']).toContain('application/pdf');
   const index = await request.get('/notes/index.json');
-  expect((await index.json()).documents).toHaveLength(27);
+  expect((await index.json()).documents).toHaveLength(28);
   if (testInfo.project.name === 'webkit-ipad')
     await page.getByRole('button', { name: 'Indice della lezione', exact: true }).click();
   await page
