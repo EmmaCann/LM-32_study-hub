@@ -2861,7 +2861,26 @@
       "topicIds": [
         "algoritmi-l08-greedy"
       ],
-      "theory": [],
+      "theory": [
+        {
+          "topicId": "algoritmi-l08-greedy",
+          "simulationId": "huffman",
+          "page": 3,
+          "section": "Huffman e codici a prefisso"
+        },
+        {
+          "topicId": "algoritmi-l08-greedy",
+          "simulationId": "multipop",
+          "page": 6,
+          "section": "Analisi ammortizzata con il metodo aggregato"
+        },
+        {
+          "topicId": "algoritmi-l08-greedy",
+          "simulationId": "select",
+          "page": 8,
+          "section": "Select"
+        }
+      ],
       "activities": [
         {
           "id": "risorsa",
@@ -2915,7 +2934,55 @@
           ]
         }
       ],
-      "sections": []
+      "sections": [
+        {
+          "id": "greedy",
+          "title": "Scelta greedy e sottostruttura ottima",
+          "page": 1
+        },
+        {
+          "id": "attivita",
+          "title": "Selezione di attività su una risorsa",
+          "page": 1
+        },
+        {
+          "id": "huffman",
+          "title": "Huffman e codici a prefisso",
+          "page": 3
+        },
+        {
+          "id": "zaino",
+          "title": "Zaino frazionario e zaino 0/1",
+          "page": 5
+        },
+        {
+          "id": "ammortizzata",
+          "title": "Analisi ammortizzata con il metodo aggregato",
+          "page": 6
+        },
+        {
+          "id": "statistiche",
+          "title": "Statistiche d’ordine in un albero rosso-nero",
+          "page": 7
+        },
+        {
+          "id": "arricchimento",
+          "title": "Teorema dell’arricchimento",
+          "page": 9
+        },
+        {
+          "id": "verifica",
+          "title": "Verifica personale",
+          "page": 9
+        }
+      ],
+      "document": {
+        "id": "algoritmi-lezione-08-appunti",
+        "title": "Appunti - Lezione 8 - Greedy, analisi ammortizzata e alberi arricchiti",
+        "filename": "Appunti_Algoritmi_Lezione-08.pdf",
+        "fingerprint": "07c51f56a38dfcda4ce0ac43c0304587dee39be73f19fdc5b2e9d68793ae80c4",
+        "pages": 10
+      }
     },
     {
       "id": "algoritmi-lezione-09",
