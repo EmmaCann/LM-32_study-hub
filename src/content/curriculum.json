@@ -3124,6 +3124,76 @@
       }
     },
     {
+      "id": "algoritmi-lezione-10",
+      "subject": "algoritmi",
+      "chapter": "Percorso principale",
+      "order": 10,
+      "title": "Lezione 10 - B-alberi e insiemi disgiunti",
+      "description": "Segui inserimento e cancellazione nei B-alberi e confronta unione semplice e pesata nelle liste circolari.",
+      "objectives": [
+        "Individua la chiave promossa durante uno split.",
+        "Scegli tra prestito e fusione durante la cancellazione.",
+        "Spiega come il raddoppio limita gli aggiornamenti dei rappresentanti."
+      ],
+      "availability": "ready",
+      "topicIds": [],
+      "theory": [],
+      "activities": [
+        {
+          "id": "split-mediana",
+          "type": "choice",
+          "title": "La mediana nello split",
+          "prompt": "In un B-albero con t = 3, quale chiave sale al padre quando dividi il figlio pieno [2, 5, 8, 12, 16]?",
+          "options": ["5", "8", "12"],
+          "answer": "8",
+          "explanation": "La terza chiave sale al padre. A sinistra rimangono [2, 5] e a destra si spostano [12, 16].",
+          "required": true,
+          "hints": ["Dopo lo split ciascuna metà deve avere t − 1 chiavi."]
+        },
+        {
+          "id": "fusione-figli-minimi",
+          "type": "choice",
+          "title": "Preparare la discesa",
+          "prompt": "Con t = 3, il figlio in cui devi scendere ha due chiavi e tutti i suoi fratelli adiacenti ne hanno due. Come prepari la discesa?",
+          "options": [
+            "Fondi il figlio con un fratello adiacente e il separatore del padre",
+            "Prendi in prestito una chiave da un fratello adiacente",
+            "Scendi senza modificare i nodi"
+          ],
+          "answer": "Fondi il figlio con un fratello adiacente e il separatore del padre",
+          "explanation": "Un fratello con due chiavi è al minimo. La fusione con il separatore del padre produce un nodo con cinque chiavi.",
+          "required": true,
+          "hints": ["Per un prestito, il fratello deve avere almeno t chiavi."]
+        },
+        {
+          "id": "raddoppio-rappresentante",
+          "type": "choice",
+          "title": "Il limite dei cambi di rappresentante",
+          "prompt": "Con 32 elementi, quante volte al massimo può cambiare rappresentante un elemento che nasce in un singoletto usando l’unione pesata?",
+          "options": ["4", "5", "31"],
+          "answer": "5",
+          "explanation": "Ad ogni cambio la dimensione dell’insieme almeno raddoppia. Dopo cinque cambi è almeno 32.",
+          "required": true,
+          "hints": ["Segui le dimensioni minime a partire da 1."]
+        }
+      ],
+      "sections": [
+        { "id": "inserimento", "title": "Inserimento nei B-alberi", "page": 1 },
+        { "id": "cancellazione", "title": "Cancellazione nei B-alberi", "page": 4 },
+        { "id": "liste-circolari", "title": "Insiemi disgiunti con liste circolari", "page": 5 },
+        { "id": "unione-pesata", "title": "Unione pesata e costo ammortizzato", "page": 6 },
+        { "id": "foreste", "title": "Introduzione alle foreste", "page": 7 },
+        { "id": "fonti", "title": "Fonti e punto di ripresa", "page": 7 }
+      ],
+      "document": {
+        "id": "algoritmi-lezione-10-appunti",
+        "title": "Appunti - Lezione 10 - B-alberi e insiemi disgiunti",
+        "filename": "Appunti_Algoritmi_Lezione-10.pdf",
+        "fingerprint": "73a256eb3db20cdafb0c678df45553581515349e0d7f6fbf3a5f50f803e914e8",
+        "pages": 7
+      }
+    },
+    {
       "id": "cpp-lezione-02",
       "subject": "cpp",
       "chapter": "Percorso principale",
