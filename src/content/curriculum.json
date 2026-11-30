@@ -2615,7 +2615,7 @@
         {
           "topicId": "aos-l14-realtime",
           "simulationId": "cpu-deadline",
-          "page": 6,
+          "page": 11,
           "section": "Velocità della CPU, lock e deadline"
         }
       ],
@@ -2680,7 +2680,7 @@
         {
           "id": "schedule",
           "title": "Leggere uno schedule preemptive",
-          "page": 3
+          "page": 4
         },
         {
           "id": "periodici",
@@ -2688,27 +2688,47 @@
           "page": 4
         },
         {
+          "id": "wcet-criticita",
+          "title": "WCET, criticità e sovraccarico",
+          "page": 6
+        },
+        {
+          "id": "jitter",
+          "title": "Jitter e altri vincoli temporali",
+          "page": 8
+        },
+        {
+          "id": "precedenze",
+          "title": "Precedenze e visione stereo",
+          "page": 9
+        },
+        {
           "id": "prevedibilita",
-          "title": "Prevedibilità e analisi del caso peggiore",
-          "page": 5
+          "title": "Prevedibilità e risorse condivise",
+          "page": 10
         },
         {
           "id": "variabilita",
           "title": "Da dove viene la variabilità",
-          "page": 6
+          "page": 11
         },
         {
           "id": "garanzie",
-          "title": "Progettare e verificare le garanzie",
-          "page": 7
+          "title": "Progettare le garanzie",
+          "page": 12
+        },
+        {
+          "id": "riferimenti",
+          "title": "Riferimenti",
+          "page": 13
         }
       ],
       "document": {
         "id": "aos-lezione-14-appunti",
         "title": "Appunti - Lezione 1-2 Real-time",
         "filename": "Appunti_AOS_Lezione 1-2 Realtime.pdf",
-        "fingerprint": "b1da4e65adb8b8cc5d6575b5da9e1fff78cc9a8969414437eb404996dea069d3",
-        "pages": 8
+        "fingerprint": "a537c90eef02d3d23b540ce5de2c0152c04b362b8a4e2eaab398aeab23579f8f",
+        "pages": 13
       }
     },
     {

@@ -194,7 +194,7 @@ test('nuove lezioni AOS: appunti, sequenza IRQ e confronto delle deadline', asyn
         (await index.json()).documents.find(
           (entry: { lessonId: string }) => entry.lessonId === 'aos-lezione-14',
         ).pages,
-      ).toHaveLength(8);
+      ).toHaveLength(13);
     }
     await page.locator('.desk-tabs button').filter({ hasText: 'Laboratori' }).click();
     const lab = page.getByRole('region', { name: 'Laboratori della lezione' });
@@ -208,6 +208,7 @@ test('nuove lezioni AOS: appunti, sequenza IRQ e confronto delle deadline', asyn
       await lab.getByRole('button', { name: 'Ricomincia' }).click();
       await expect(lab.getByRole('button', { name: 'Indietro' })).toBeDisabled();
     } else {
+      await expect(lab.locator('.desk-context').getByLabel('Pagina PDF')).toHaveValue('11');
       await expect(lab.getByText(/τ₁ rispetta la deadline/)).toBeVisible();
       await lab.getByRole('button', { name: 'Velocità doppia' }).click();
       await expect(lab.getByText(/τ₁ manca la deadline/)).toBeVisible();
