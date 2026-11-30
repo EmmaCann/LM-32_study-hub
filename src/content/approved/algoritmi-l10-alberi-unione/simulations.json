@@ -1,0 +1,14 @@
+[
+  {
+    "id": "operazioni-b-albero",
+    "component": "algoritmi-btree-operations",
+    "title": "Split, prestito e fusione nei B-alberi",
+    "description": "Scegli un caso e segui le chiavi mentre cambiano blocco."
+  },
+  {
+    "id": "union-find",
+    "component": "algoritmi-union-find",
+    "title": "Union–Find con liste circolari",
+    "description": "Ripeti la stessa sequenza con unione semplice e pesata e confronta i riferimenti aggiornati."
+  }
+]

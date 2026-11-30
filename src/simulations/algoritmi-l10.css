@@ -1,0 +1,13 @@
+.algorithm-player .theatre-viewport:has(.algoritmi-l10-scene) {
+  display: block;
+}
+
+.algorithm-player .theatre-viewport svg.aos-scene.algoritmi-l10-scene {
+  width: calc(max(550px, 100%) * var(--scene-zoom, 1));
+  max-width: 1640px;
+  max-height: none;
+}
+
+.algorithm-player:has(.algoritmi-l10-scene) .theatre-options select {
+  max-width: 100%;
+}

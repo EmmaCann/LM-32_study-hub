@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "algoritmi-l10-alberi-unione",
+  "subject": "algoritmi",
+  "chapter": {
+    "id": "strutture-dati",
+    "title": "Strutture dati",
+    "order": 2
+  },
+  "slug": "b-alberi-union-find",
+  "title": "Lezione 10 · B-alberi e insiemi disgiunti",
+  "description": "Segui lo spostamento delle chiavi e confronta il costo delle unioni su liste circolari.",
+  "order": 10,
+  "demo": false,
+  "updated": "2026-11-30",
+  "revision": 1,
+  "review": {
+    "status": "approved",
+    "reviewer": "Codex per autorizzazione permanente della proprietaria",
+    "sources": [
+      "Simulazioni didattiche originali verificate sugli appunti rielaborati della lezione 10."
+    ]
+  },
+  "assets": []
+}

@@ -2,6 +2,7 @@
 import { AlgoritmiLesson7Lab } from './algoritmi-l07-lab';
 import { Lesson8Lab } from './algoritmi-l08-lab';
 import { Lesson9Lab } from './algoritmi-l09-lab';
+import { BTreeOperationsLab, UnionFindLab } from './algoritmi-l10-lab';
 import { AlgoritmiBstLab } from './algoritmi-bst-lab';
 import { AlgoritmiLesson6Lab } from './algoritmi-l06-lab';
 import { AlgoritmiLesson5Lab } from './algoritmi-l05-lab';
@@ -137,6 +138,10 @@ function AvlDiagram({ step }: { step: number }) {
 // Components must be reviewed and registered in application code, never loaded from content.
 export const registry = { 'vm-exit': VmDiagram, 'avl-rotation': AvlDiagram };
 export function SimulationPlayer({ simulation: s }: { simulation: Simulation }) {
+  if (s.component === 'algoritmi-btree-operations')
+    return <BTreeOperationsLab id={s.id} title={s.title} />;
+  if (s.component === 'algoritmi-union-find')
+    return <UnionFindLab id={s.id} title={s.title} />;
   if (s.component === 'algoritmi-interval-search' || s.component === 'algoritmi-btree-search')
     return <Lesson9Lab id={s.id} title={s.title} mode={s.component === 'algoritmi-interval-search' ? 'interval' : 'btree'} />;
   if (s.component === 'algoritmi-huffman' || s.component === 'algoritmi-multipop' || s.component === 'algoritmi-order-statistic')

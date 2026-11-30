@@ -3136,8 +3136,21 @@
         "Spiega come il raddoppio limita gli aggiornamenti dei rappresentanti."
       ],
       "availability": "ready",
-      "topicIds": [],
-      "theory": [],
+      "topicIds": ["algoritmi-l10-alberi-unione"],
+      "theory": [
+        {
+          "topicId": "algoritmi-l10-alberi-unione",
+          "simulationId": "operazioni-b-albero",
+          "page": 1,
+          "section": "Inserimento e cancellazione nei B-alberi"
+        },
+        {
+          "topicId": "algoritmi-l10-alberi-unione",
+          "simulationId": "union-find",
+          "page": 5,
+          "section": "Unione semplice e pesata con liste circolari"
+        }
+      ],
       "activities": [
         {
           "id": "split-mediana",

@@ -145,6 +145,8 @@ export const simulationSchema = z
       'algoritmi-huffman',
       'algoritmi-interval-search',
       'algoritmi-btree-search',
+      'algoritmi-btree-operations',
+      'algoritmi-union-find',
       'algoritmi-multipop',
       'algoritmi-order-statistic',
       'algoritmi-bst-cost',
