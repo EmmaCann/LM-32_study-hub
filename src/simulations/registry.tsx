@@ -1,4 +1,5 @@
 'use client';
+import { AlgoritmiGraphsLab } from './algoritmi-graphs-lab';
 import { AlgoritmiLesson7Lab } from './algoritmi-l07-lab';
 import { Lesson8Lab } from './algoritmi-l08-lab';
 import { Lesson9Lab } from './algoritmi-l09-lab';
@@ -141,6 +142,7 @@ export const registry = { 'vm-exit': VmDiagram, 'avl-rotation': AvlDiagram };
 export function SimulationPlayer({ simulation: s }: { simulation: Simulation }) {
   if (s.component === 'algoritmi-btree-operations')
     return <BTreeOperationsLab id={s.id} title={s.title} />;
+  if (s.component === 'algoritmi-graph-traversal') return <AlgoritmiGraphsLab id={s.id} title={s.title} />;
   if (s.component === 'algoritmi-union-find')
     return <UnionFindLab id={s.id} title={s.title} />;
   if (s.component === 'algoritmi-interval-search' || s.component === 'algoritmi-btree-search')

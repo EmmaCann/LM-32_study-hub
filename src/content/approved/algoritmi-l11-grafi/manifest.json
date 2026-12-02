@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "algoritmi-l11-grafi",
+  "subject": "algoritmi",
+  "chapter": { "id": "grafi", "title": "Grafi", "order": 4 },
+  "slug": "visite-topologico",
+  "title": "Lezione 11 · BFS, DFS e ordinamento topologico",
+  "description": "Confronta le visite sullo stesso grafo e osserva la struttura ausiliaria.",
+  "order": 11,
+  "demo": false,
+  "updated": "2026-12-02",
+  "revision": 1,
+  "review": {
+    "status": "approved",
+    "reviewer": "Revisione didattica per lo Study Hub",
+    "sources": ["Modello ed esempio originale di visite di grafi."]
+  },
+  "assets": []
+}

@@ -17,7 +17,7 @@ test('lezione: PDF automatico, indice e cambio lezione senza caricamenti manuali
   expect(source.status()).toBe(200);
   expect(source.headers()['content-type']).toContain('application/pdf');
   const index = await request.get('/notes/index.json');
-  expect((await index.json()).documents).toHaveLength(30);
+  expect((await index.json()).documents).toHaveLength(31);
   if (testInfo.project.name === 'webkit-ipad')
     await page.getByRole('button', { name: 'Indice della lezione', exact: true }).click();
   await page
@@ -181,6 +181,37 @@ test('home, tema e spazi di studio responsive: desktop, iPad e telefono', async 
   await expect(page.locator('.desk-panel:not([hidden]) canvas')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('lesson-mobile.png'), fullPage: false });
   expect(errors).toEqual([]);
+});
+
+test('Algoritmi 11: PDF affiancato, BFS, DFS e ordinamento topologico', async ({ page }) => {
+  await page.goto('/percorso/algoritmi-lezione-11');
+  await expect(page.getByRole('heading', { name: /Foreste Union–Find e visite dei grafi/ })).toBeVisible();
+  await expect(page.locator('.desk-panel:not([hidden]) canvas')).toBeVisible();
+  await page.locator('.desk-tabs button').filter({ hasText: 'Laboratori' }).click();
+  const lab = page.locator('.desk-live-lab #visite');
+  await expect(lab.getByRole('heading', { name: 'Coda, stack e ordine topologico' })).toBeVisible();
+  await expect(page.locator('.desk-context').getByLabel('Pagina PDF')).toHaveValue('5');
+
+  const next = lab.getByRole('button', { name: 'Avanti', exact: true });
+  await next.click();
+  await expect(lab.getByText('Coda: A', { exact: true })).toBeVisible();
+
+  await lab.getByLabel('Vertice iniziale').selectOption('F');
+  await next.click();
+  await expect(lab.getByText('Coda: F', { exact: true })).toBeVisible();
+
+  const algorithm = lab.getByLabel('Algoritmo');
+  await algorithm.selectOption('dfs');
+  await next.click();
+  await expect(lab.getByText('Stack: F', { exact: true })).toBeVisible();
+
+  await algorithm.selectOption('topological');
+  const timeline = lab.getByRole('slider', { name: 'Passaggio' });
+  await timeline.focus();
+  await timeline.press('End');
+  await expect(lab.getByRole('heading', { name: 'Visita completata' })).toBeVisible();
+  await expect(lab.getByText('Per ogni arco, l’origine precede la destinazione')).toBeVisible();
+  await expect(lab.locator('.theatre-checks').getByLabel('Rispettata')).toBeVisible();
 });
 
 test('AOS Realtime 3: PDF affiancato ed EDF con attesa pianificata', async ({ page }) => {

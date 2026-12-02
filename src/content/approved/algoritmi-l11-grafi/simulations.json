@@ -1,0 +1,8 @@
+[
+  {
+    "id": "visite",
+    "component": "algoritmi-graph-traversal",
+    "title": "Coda, stack e ordine topologico",
+    "description": "Scegli una visita e un vertice di partenza. Segui i nodi nella coda, nello stack o nella lista dei completati."
+  }
+]

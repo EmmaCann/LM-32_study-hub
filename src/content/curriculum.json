@@ -3287,6 +3287,80 @@
       }
     },
     {
+      "id": "algoritmi-lezione-11",
+      "subject": "algoritmi",
+      "chapter": "Percorso principale",
+      "order": 11,
+      "title": "Lezione 11 - Foreste Union–Find e visite dei grafi",
+      "description": "Riprendi Union–Find con le foreste, poi confronta BFS, DFS e ordinamento topologico su un grafo orientato.",
+      "objectives": [
+        "Distinguere unione per rango e compressione dei cammini.",
+        "Seguire la coda della BFS e la pila della DFS.",
+        "Costruire un ordinamento topologico dai tempi di completamento."
+      ],
+      "availability": "ready",
+      "topicIds": [
+        "algoritmi-l11-grafi"
+      ],
+      "theory": [
+        {
+          "topicId": "algoritmi-l11-grafi",
+          "simulationId": "visite",
+          "page": 5,
+          "section": "BFS · visita in ampiezza"
+        }
+      ],
+      "activities": [
+        {
+          "id": "distanza-bfs",
+          "type": "choice",
+          "title": "La distanza nella BFS",
+          "prompt": "In un grafo senza pesi, quando la BFS scopre per la prima volta un vertice, quale distanza gli assegna?",
+          "options": [
+            "La distanza del suo predecessore più uno",
+            "Il numero di vertici già estratti dalla coda",
+            "Il tempo in cui la visita del vertice termina"
+          ],
+          "answer": "La distanza del suo predecessore più uno",
+          "explanation": "La coda FIFO visita i vertici per livelli di distanza. Alla prima scoperta, l’arco dal predecessore estende di uno un cammino minimo.",
+          "hints": [
+            "Conta gli archi del cammino dalla sorgente."
+          ]
+        },
+        {
+          "id": "ordine-topologico",
+          "type": "choice",
+          "title": "Dalla DFS all’ordine topologico",
+          "prompt": "In quale ordine disponi i vertici di un DAG dopo una DFS completa per ottenere un ordinamento topologico?",
+          "options": [
+            "Per tempo di completamento decrescente",
+            "Per tempo di completamento crescente",
+            "Per distanza crescente dalla sorgente"
+          ],
+          "answer": "Per tempo di completamento decrescente",
+          "explanation": "In un DAG ogni arco u → v porta a un vertice che termina prima di u. Inserire ogni vertice in testa al completamento colloca u prima di v.",
+          "hints": [
+            "Pensa a cosa succede al chiamante quando la visita termina su un suo discendente."
+          ]
+        }
+      ],
+      "sections": [
+        { "id": "foreste", "title": "Insiemi disgiunti come foreste", "page": 1 },
+        { "id": "rappresentazioni", "title": "Grafi e rappresentazioni", "page": 3 },
+        { "id": "bfs", "title": "BFS · visita in ampiezza", "page": 5 },
+        { "id": "dfs", "title": "DFS · visita in profondità", "page": 6 },
+        { "id": "ordinamento-topologico", "title": "DAG e ordinamento topologico", "page": 9 },
+        { "id": "fonti", "title": "Fonti e punto di ripresa", "page": 10 }
+      ],
+      "document": {
+        "id": "algoritmi-lezione-11-appunti",
+        "title": "Appunti - Lezione 11 - Foreste Union–Find e visite dei grafi",
+        "filename": "Appunti_Algoritmi_Lezione-11.pdf",
+        "fingerprint": "44c9cf9fe179d7b0df8a331aeb4d8db61d3025794e490efd7b1cd9c309f56263",
+        "pages": 10
+      }
+    },
+    {
       "id": "cpp-lezione-02",
       "subject": "cpp",
       "chapter": "Percorso principale",
