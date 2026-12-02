@@ -1,0 +1,8 @@
+[
+  {
+    "id": "edf",
+    "component": "aos-edf",
+    "title": "EDF, preemption e CPU idle",
+    "description": "Segui i job in coda e verifica cosa cambia se la CPU può interrompere un job o attendere un arrivo futuro."
+  }
+]

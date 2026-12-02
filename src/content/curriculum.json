@@ -2732,6 +2732,66 @@
       }
     },
     {
+      "id": "aos-lezione-15",
+      "subject": "aos",
+      "chapter": "Real-time",
+      "order": 15,
+      "title": "Lezione 3 Real-time - Scheduling dei job",
+      "description": "Confronta EDD e EDF, segui la coda dei job pronti e verifica quali strategie rispettano le deadline.",
+      "objectives": [
+        "Distinguere EDD per arrivi simultanei da EDF per arrivi generici.",
+        "Seguire la coda pronta quando un job interrompe quello in esecuzione.",
+        "Confrontare l’esecuzione senza preemption con l’attesa pianificata."
+      ],
+      "availability": "ready",
+      "topicIds": [
+        "aos-l15-edf"
+      ],
+      "theory": [
+        {
+          "topicId": "aos-l15-edf",
+          "simulationId": "edf",
+          "page": 7,
+          "section": "EDF per arrivi generici"
+        }
+      ],
+      "activities": [
+        {
+          "id": "edf-preemption",
+          "type": "choice",
+          "title": "Una deadline più vicina",
+          "prompt": "In EDF con preemption, J1 sta eseguendo con deadline assoluta 9. Arriva J2 con deadline assoluta 4. Quale job deve eseguire?",
+          "options": [
+            "J1 continua fino al completamento",
+            "J2 interrompe J1",
+            "La CPU attende la deadline di J2"
+          ],
+          "answer": "J2 interrompe J1",
+          "explanation": "EDF assegna la CPU al job pronto con la deadline assoluta più vicina. J1 torna in coda con il suo lavoro residuo.",
+          "hints": [
+            "Confronta le deadline assolute, 4 e 9."
+          ]
+        }
+      ],
+      "sections": [
+        { "id": "prevedibilita", "title": "Dalla prevedibilità allo scheduling", "page": 1 },
+        { "id": "anomalie", "title": "Anomalie di scheduling", "page": 2 },
+        { "id": "ammissione", "title": "Garanzia e controllo di ammissione", "page": 4 },
+        { "id": "politiche", "title": "Tassonomia e politiche generiche", "page": 4 },
+        { "id": "edd", "title": "EDD per arrivi simultanei", "page": 6 },
+        { "id": "edf", "title": "EDF per arrivi generici", "page": 7 },
+        { "id": "edf-senza-preemption", "title": "EDF senza preemption", "page": 8 },
+        { "id": "riferimenti", "title": "Riferimenti", "page": 9 }
+      ],
+      "document": {
+        "id": "aos-lezione-15-appunti",
+        "title": "Appunti - Lezione 3 Real-time - Scheduling dei job",
+        "filename": "Appunti_AOS_Lezione 3 Realtime.pdf",
+        "fingerprint": "39ab15fcf49ea426ab453b08c0c6ae637f6eebd3d51571f119b42b31dd0fcccf",
+        "pages": 9
+      }
+    },
+    {
       "id": "algoritmi-lezione-07",
       "subject": "algoritmi",
       "chapter": "Percorso principale",

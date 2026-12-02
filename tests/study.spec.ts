@@ -17,7 +17,7 @@ test('lezione: PDF automatico, indice e cambio lezione senza caricamenti manuali
   expect(source.status()).toBe(200);
   expect(source.headers()['content-type']).toContain('application/pdf');
   const index = await request.get('/notes/index.json');
-  expect((await index.json()).documents).toHaveLength(29);
+  expect((await index.json()).documents).toHaveLength(30);
   if (testInfo.project.name === 'webkit-ipad')
     await page.getByRole('button', { name: 'Indice della lezione', exact: true }).click();
   await page
@@ -181,6 +181,32 @@ test('home, tema e spazi di studio responsive: desktop, iPad e telefono', async 
   await expect(page.locator('.desk-panel:not([hidden]) canvas')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('lesson-mobile.png'), fullPage: false });
   expect(errors).toEqual([]);
+});
+
+test('AOS Realtime 3: PDF affiancato ed EDF con attesa pianificata', async ({ page }) => {
+  await page.goto('/percorso/aos-lezione-15');
+  await expect(page.getByRole('heading', { name: /Lezione 3 Real-time/ })).toBeVisible();
+  await expect(page.locator('.desk-panel:not([hidden]) canvas')).toBeVisible();
+  await page.locator('.desk-tabs button').filter({ hasText: 'Laboratori' }).click();
+  const lab = page.locator('.desk-live-lab #edf');
+  await expect(lab.getByRole('heading', { name: 'EDF, preemption e CPU idle' })).toBeVisible();
+  await expect(page.locator('.desk-context').getByLabel('Pagina PDF')).toHaveValue('7');
+
+  const next = lab.getByRole('button', { name: 'Avanti', exact: true });
+  await next.click();
+  await expect(lab.getByText(/J1 torna in coda/)).toBeVisible();
+
+  await lab.getByLabel('Scenario').selectOption('idle');
+  const strategy = lab.getByLabel('Strategia');
+  await strategy.selectOption('non-preemptive');
+  for (let step = 0; step < 5; step++) await next.click();
+  await expect(lab.getByText('Deadline 5 superata', { exact: true })).toBeVisible();
+
+  await strategy.selectOption('planned-idle');
+  await expect(lab.getByText(/lascia la CPU libera anche se J1 è pronto/)).toBeVisible();
+  for (let step = 0; step < 9; step++) await next.click();
+  await expect(lab.getByText('Fine a 4 · deadline 5', { exact: true })).toBeVisible();
+  await expect(lab.getByText('Fine a 9 · deadline 10', { exact: true })).toBeVisible();
 });
 
 test('nuove lezioni AOS: appunti, sequenza IRQ e confronto delle deadline', async ({ page }) => {

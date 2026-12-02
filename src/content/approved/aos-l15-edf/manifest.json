@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "aos-l15-edf",
+  "subject": "aos",
+  "chapter": {
+    "id": "lezione-15",
+    "title": "Lezione 3 Real-time - Scheduling dei job",
+    "order": 15
+  },
+  "slug": "scheduling-edf",
+  "title": "EDF, preemption e CPU idle",
+  "description": "Confronta le scelte di dispatch su una CPU e segui le deadline.",
+  "order": 1,
+  "demo": false,
+  "updated": "2026-12-02",
+  "revision": 1,
+  "review": {
+    "status": "approved",
+    "reviewer": "Revisione didattica per lo Study Hub",
+    "sources": ["Modello ed esempi originali di scheduling AOS."]
+  },
+  "assets": []
+}
