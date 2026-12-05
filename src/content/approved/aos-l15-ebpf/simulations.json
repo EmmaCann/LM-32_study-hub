@@ -1,0 +1,8 @@
+[
+  {
+    "id": "ciclo-ebpf",
+    "component": "aos-ebpf",
+    "title": "eBPF: dal load al tracepoint",
+    "description": "Segui il programma tra loader, verifier e hook e confronta i due esiti del controllo di un puntatore."
+  }
+]

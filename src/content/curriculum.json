@@ -2792,6 +2792,64 @@
       }
     },
     {
+      "id": "aos-lezione-15-ebpf",
+      "subject": "aos",
+      "chapter": "Percorso principale",
+      "order": 16,
+      "title": "Lezione 15 - Introduzione a eBPF",
+      "description": "Segui il percorso da bytecode a programma collegato a un hook.",
+      "objectives": [
+        "Distinguere open, load e attach.",
+        "Spiegare perché il verifier controlla i puntatori opzionali."
+      ],
+      "availability": "ready",
+      "topicIds": [
+        "aos-l15-ebpf"
+      ],
+      "theory": [
+        {
+          "topicId": "aos-l15-ebpf",
+          "simulationId": "ciclo-ebpf",
+          "page": 2,
+          "section": "Dal sorgente all’esecuzione"
+        }
+      ],
+      "activities": [
+        {
+          "id": "ebpf-load-attach",
+          "type": "choice",
+          "title": "Quando scatta il programma?",
+          "prompt": "Il verifier ha accettato il programma e il JIT lo ha tradotto. Quando può eseguirlo il tracepoint?",
+          "options": [
+            "Appena libbpf apre l’ELF",
+            "Durante la verifica del bytecode",
+            "Dopo l’attach al tracepoint"
+          ],
+          "answer": "Dopo l’attach al tracepoint",
+          "explanation": "Il load prepara il programma nel kernel. Serve un collegamento all’evento perché il tracepoint possa eseguirlo.",
+          "hints": [
+            "Individua il passaggio che crea il link."
+          ]
+        }
+      ],
+      "sections": [
+        { "id": "estendere-il-kernel", "title": "Perché estendere il kernel", "page": 1 },
+        { "id": "ciclo-di-vita", "title": "Dal sorgente all’esecuzione", "page": 2 },
+        { "id": "hook-e-contesto", "title": "Scegliere hook e contesto", "page": 3 },
+        { "id": "demo-execve", "title": "Le demo su execve e la portabilità", "page": 4 },
+        { "id": "verifier", "title": "Il verifier", "page": 5 },
+        { "id": "mappe", "title": "Mappe, concorrenza e ring buffer", "page": 6 },
+        { "id": "esercitazione", "title": "Materiali ed esercitazione", "page": 7 }
+      ],
+      "document": {
+        "id": "aos-lezione-15-ebpf-appunti",
+        "title": "Appunti - Lezione 15 - Introduzione a eBPF",
+        "filename": "Appunti_AOS_Lezione-15.pdf",
+        "fingerprint": "c2a42143bfdb061b9ee9eb8b6618c91050780b5a1512a3a38759309a34e2ee55",
+        "pages": 7
+      }
+    },
+    {
       "id": "algoritmi-lezione-07",
       "subject": "algoritmi",
       "chapter": "Percorso principale",

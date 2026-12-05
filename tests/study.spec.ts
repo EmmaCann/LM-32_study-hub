@@ -17,7 +17,7 @@ test('lezione: PDF automatico, indice e cambio lezione senza caricamenti manuali
   expect(source.status()).toBe(200);
   expect(source.headers()['content-type']).toContain('application/pdf');
   const index = await request.get('/notes/index.json');
-  expect((await index.json()).documents).toHaveLength(31);
+  expect((await index.json()).documents).toHaveLength(32);
   if (testInfo.project.name === 'webkit-ipad')
     await page.getByRole('button', { name: 'Indice della lezione', exact: true }).click();
   await page
@@ -212,6 +212,31 @@ test('Algoritmi 11: PDF affiancato, BFS, DFS e ordinamento topologico', async ({
   await expect(lab.getByRole('heading', { name: 'Visita completata' })).toBeVisible();
   await expect(lab.getByText('Per ogni arco, l’origine precede la destinazione')).toBeVisible();
   await expect(lab.locator('.theatre-checks').getByLabel('Rispettata')).toBeVisible();
+});
+
+test('AOS eBPF: appunti affiancati e due esiti del verifier', async ({ page }) => {
+  await page.goto('/percorso/aos-lezione-15-ebpf');
+  await expect(page.getByRole('heading', { name: /Introduzione a eBPF/ })).toBeVisible();
+  await expect(page.locator('.desk-panel:not([hidden]) canvas')).toBeVisible();
+  await page.locator('.desk-tabs button').filter({ hasText: 'Laboratori' }).click();
+  const lab = page.locator('.desk-live-lab #ciclo-ebpf');
+  await expect(lab.getByRole('heading', { name: 'eBPF: dal load al tracepoint' })).toBeVisible();
+  await expect(page.locator('.desk-context').getByLabel('Pagina PDF')).toHaveValue('2');
+
+  const next = lab.getByRole('button', { name: 'Avanti', exact: true });
+  for (let step = 0; step < 4; step++) await next.click();
+  await expect(lab.getByRole('heading', { name: 'Programma caricato' })).toBeVisible();
+  await expect(lab.getByText('Il tracepoint non esegue il programma')).toBeVisible();
+  await next.click();
+  await expect(lab.getByText('Il link è attivo')).toBeVisible();
+  await next.click();
+  await next.click();
+  await expect(lab.getByRole('heading', { name: 'Aggiornamento della mappa' })).toBeVisible();
+
+  await lab.getByLabel('Controllo del puntatore').selectOption('assente');
+  for (let step = 0; step < 3; step++) await next.click();
+  await expect(lab.getByRole('heading', { name: 'Caricamento rifiutato' })).toBeVisible();
+  await expect(next).toBeDisabled();
 });
 
 test('AOS Realtime 3: PDF affiancato ed EDF con attesa pianificata', async ({ page }) => {

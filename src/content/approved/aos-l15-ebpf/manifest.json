@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "aos-l15-ebpf",
+  "subject": "aos",
+  "chapter": {
+    "id": "lezione-15-ebpf",
+    "title": "Lezione 15 - Introduzione a eBPF",
+    "order": 16
+  },
+  "slug": "ciclo-di-vita",
+  "title": "eBPF: dal load al tracepoint",
+  "description": "Segui il programma tra loader, verifier e hook e confronta i due esiti del controllo di un puntatore.",
+  "order": 1,
+  "demo": false,
+  "updated": "2026-12-05",
+  "revision": 1,
+  "review": {
+    "status": "approved",
+    "reviewer": "Revisione didattica per lo Study Hub",
+    "sources": [
+      "Modello illustrativo originale, con comportamento del verifier verificato nella documentazione Linux."
+    ]
+  },
+  "assets": []
+}

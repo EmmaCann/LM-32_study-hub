@@ -163,6 +163,7 @@ export const simulationSchema = z
       'aos-sensor-irq',
       'aos-realtime-deadline',
       'aos-edf',
+      'aos-ebpf',
       'aos-flags',
       'aos-cpu-cache',
       'aos-virtqueue',
