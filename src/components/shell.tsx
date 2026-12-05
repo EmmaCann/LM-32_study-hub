@@ -11,6 +11,7 @@ import {
   ChartNoAxesCombined,
   Code2,
   House,
+  GraduationCap,
   Library as LayersIcon,
   Menu,
   PanelLeftClose,
@@ -27,6 +28,7 @@ const groups = [
     links: [
       { href: '/', label: 'Il mio studio', Icon: House },
       { href: '/percorso', label: 'Percorso', Icon: LayersIcon },
+      { href: '/universita', label: 'Università', Icon: GraduationCap },
       { href: '/ricerca', label: 'Cerca un concetto', Icon: Search },
     ],
   },
