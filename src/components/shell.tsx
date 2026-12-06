@@ -10,7 +10,7 @@ import {
   Network,
   ChartNoAxesCombined,
   Code2,
-  House,
+  BookOpen,
   GraduationCap,
   Library as LayersIcon,
   Menu,
@@ -26,9 +26,9 @@ const groups = [
   {
     title: 'IL TUO SPAZIO',
     links: [
-      { href: '/', label: 'Il mio studio', Icon: House },
+      { href: '/', label: 'Università', Icon: GraduationCap },
+      { href: '/studio', label: 'Il mio studio', Icon: BookOpen },
       { href: '/percorso', label: 'Percorso', Icon: LayersIcon },
-      { href: '/universita', label: 'Università', Icon: GraduationCap },
       { href: '/ricerca', label: 'Cerca un concetto', Icon: Search },
     ],
   },

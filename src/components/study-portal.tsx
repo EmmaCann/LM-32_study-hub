@@ -191,7 +191,7 @@ export function CourseOverview({
         <span className="course-cover-symbol" aria-hidden="true">
           <Icon size={130} strokeWidth={0.7} />
         </span>
-        <Link className="course-back" href="/">
+        <Link className="course-back" href="/studio">
           ← Il mio studio
         </Link>
         <span className="portal-overline">
@@ -234,7 +234,7 @@ export function AllCourses({ lessons }: { lessons: StudyLesson[] }) {
           <span className="portal-overline">LA MAPPA COMPLETA</span>
           <h1>Il tuo percorso</h1>
         </div>
-        <Link href="/">
+        <Link href="/studio">
           Il mio studio <ArrowRight size={16} />
         </Link>
       </div>

@@ -148,6 +148,7 @@ test('home, tema e spazi di studio responsive: desktop, iPad e telefono', async 
   await page.setViewportSize({ width: 1440, height: 1080 });
   await page.goto('/');
   await page.waitForLoadState('networkidle');
+  await page.getByRole('main').getByRole('link', { name: 'Il mio studio', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Il mio studio' })).toBeVisible();
   await expect(page.locator('.portal-course')).toHaveCount(4);
   await page.screenshot({ path: testInfo.outputPath('portal-desktop.png'), fullPage: true });

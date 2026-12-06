@@ -34,6 +34,21 @@
   color: var(--accent);
 }
 
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.heroActions .secondary {
+  background: var(--surface);
+}
+
+.heroActions .secondary:hover {
+  background: var(--soft);
+}
+
 .sectionTitle {
   margin: 0 0 14px;
   font-size: 1.4rem;
@@ -289,8 +304,7 @@ a.portal:hover {
 
 @media (max-width: 650px) {
   .heroIcon {
-    width: 50px;
-    height: 50px;
+    display: none;
   }
 
   .portals {

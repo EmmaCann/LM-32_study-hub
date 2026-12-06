@@ -4,6 +4,8 @@ const approved = getTopics();
 test('route, link interni, contenuti approvati e 404', async ({ page, request }) => {
   const urls = [
     '/',
+    '/studio',
+    '/universita',
     '/materie',
     '/argomenti',
     '/simulazioni',
@@ -51,6 +53,13 @@ test('route, link interni, contenuti approvati e 404', async ({ page, request })
 });
 test('catalogo e ricerca riflettono i contenuti approvati', async ({ page }) => {
   await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Università' })).toBeVisible();
+  const main = page.getByRole('main');
+  await main.getByRole('link', { name: 'Le lezioni', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Il tuo percorso' })).toBeVisible();
+  await page.goBack();
+  await main.getByRole('link', { name: 'Il mio studio', exact: true }).click();
+  await expect(page).toHaveURL(/\/studio$/);
   await expect(page.getByRole('heading', { name: 'Il mio studio' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Le tue materie' })).toBeVisible();
   await expect(page.locator('.portal-course')).toHaveCount(4);
@@ -69,7 +78,7 @@ test('sidebar chiudibile, navigazione e menu mobile', async ({ page }) => {
   await expect(workspace).toHaveCSS('margin-left', '0px');
   await page
     .getByRole('main')
-    .getByRole('link', { name: /Il percorso completo/ })
+    .getByRole('link', { name: 'Le lezioni', exact: true })
     .click();
   await expect(page).toHaveURL(/\/percorso$/);
   await expect(sidebar).toBeHidden();
@@ -91,7 +100,7 @@ test('breakpoint desktop, iPad, mobile e tema persistente', async ({ page }) => 
     [390, 844],
   ]) {
     await page.setViewportSize({ width, height });
-    for (const route of ['/', '/aos', '/algoritmi', '/cpp', '/ottimizzazione']) {
+    for (const route of ['/', '/studio', '/aos', '/algoritmi', '/cpp', '/ottimizzazione']) {
       await page.goto(route);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
