@@ -1,0 +1,14 @@
+[
+  {
+    "id": "periodici",
+    "component": "aos-periodic",
+    "title": "RM, DM ed EDF",
+    "description": "Segui i rilasci, i residui e le deadline. Varia la politica e il primo rilascio."
+  },
+  {
+    "id": "bratley",
+    "component": "aos-bratley",
+    "title": "Bratley e potatura",
+    "description": "Segui la ricerca offline e controlla perché un prefisso può essere potato."
+  }
+]

@@ -2850,6 +2850,71 @@
       }
     },
     {
+      "id": "aos-lezione-4-realtime",
+      "subject": "aos",
+      "chapter": "Real-time",
+      "order": 17,
+      "title": "Lezione 4 Real-time - Scheduling periodico",
+      "description": "Confronta le politiche di scheduling e segui la ricerca di uno schedule non preemptive.",
+      "objectives": [
+        "Confrontare priorità, fasi e deadline con RM, DM ed EDF.",
+        "Interpretare la soglia del test RM e la potatura di Bratley."
+      ],
+      "availability": "ready",
+      "topicIds": [
+        "aos-rt4-periodic"
+      ],
+      "theory": [
+        {
+          "topicId": "aos-rt4-periodic",
+          "simulationId": "periodici",
+          "page": 4,
+          "section": "Priorità, RM, DM ed EDF"
+        },
+        {
+          "topicId": "aos-rt4-periodic",
+          "simulationId": "bratley",
+          "page": 1,
+          "section": "Ricerca offline e algoritmo di Bratley"
+        }
+      ],
+      "activities": [
+        {
+          "id": "periodici-test-rm",
+          "type": "choice",
+          "title": "Sopra la soglia RM",
+          "prompt": "L’utilizzazione supera la soglia di Liu e Layland per RM, ma è minore di 1. Come si determina se l’insieme è fattibile con RM?",
+          "options": [
+            "Dichiarare l’insieme infattibile",
+            "Dichiarare l’insieme fattibile",
+            "Analizzare i tempi di risposta o lo schedule"
+          ],
+          "answer": "Analizzare i tempi di risposta o lo schedule",
+          "explanation": "Il test del carico è sufficiente. Sopra la sua soglia possono esserci insiemi fattibili e insiemi infattibili.",
+          "hints": [
+            "Ricorda la differenza tra un test sufficiente e un test esatto."
+          ]
+        }
+      ],
+      "sections": [
+        { "id": "bratley", "title": "Ricerca offline e algoritmo di Bratley", "page": 1 },
+        { "id": "ldf", "title": "LDF con vincoli di precedenza", "page": 2 },
+        { "id": "cyclic-executive", "title": "Task periodici e cyclic executive", "page": 3 },
+        { "id": "priorita", "title": "Priorità, RM, DM ed EDF", "page": 4 },
+        { "id": "confronto-rm-edf", "title": "Lo stesso carico con RM ed EDF", "page": 4 },
+        { "id": "fasi", "title": "Fasi e istante critico", "page": 5 },
+        { "id": "garanzia", "title": "Utilizzazione e test di garanzia", "page": 6 },
+        { "id": "esercizi", "title": "Esercizi assegnati e riferimenti", "page": 7 }
+      ],
+      "document": {
+        "id": "aos-lezione-4-realtime-appunti",
+        "title": "Appunti - Lezione 4 Real-time - Scheduling periodico",
+        "filename": "Appunti_AOS_Lezione 4 Realtime.pdf",
+        "fingerprint": "19dfd24f4c50c52c3223752d841c353d57f9b4fa2247cad1f71eeff1ff5721a9",
+        "pages": 7
+      }
+    },
+    {
       "id": "algoritmi-lezione-07",
       "subject": "algoritmi",
       "chapter": "Percorso principale",

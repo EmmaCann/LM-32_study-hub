@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "aos-rt4-periodic",
+  "subject": "aos",
+  "chapter": {
+    "id": "lezione-4-realtime",
+    "title": "Lezione 4 Real-time - Scheduling periodico",
+    "order": 17
+  },
+  "slug": "scheduling-periodico",
+  "title": "Scheduling periodico e ricerca offline",
+  "description": "Confronta le politiche di scheduling e segui la ricerca di uno schedule non preemptive.",
+  "order": 1,
+  "demo": false,
+  "updated": "2026-12-06",
+  "revision": 1,
+  "review": {
+    "status": "approved",
+    "reviewer": "Revisione didattica per lo Study Hub",
+    "sources": ["Modelli ed esempi originali di scheduling AOS."]
+  },
+  "assets": []
+}

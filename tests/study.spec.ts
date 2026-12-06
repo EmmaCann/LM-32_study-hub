@@ -17,7 +17,7 @@ test('lezione: PDF automatico, indice e cambio lezione senza caricamenti manuali
   expect(source.status()).toBe(200);
   expect(source.headers()['content-type']).toContain('application/pdf');
   const index = await request.get('/notes/index.json');
-  expect((await index.json()).documents).toHaveLength(32);
+  expect((await index.json()).documents).toHaveLength(33);
   if (testInfo.project.name === 'webkit-ipad')
     await page.getByRole('button', { name: 'Indice della lezione', exact: true }).click();
   await page
@@ -238,6 +238,37 @@ test('AOS eBPF: appunti affiancati e due esiti del verifier', async ({ page }) =
   for (let step = 0; step < 3; step++) await next.click();
   await expect(lab.getByRole('heading', { name: 'Caricamento rifiutato' })).toBeVisible();
   await expect(next).toBeDisabled();
+});
+
+test('AOS Realtime 4: appunti, confronto RM/DM/EDF e potatura di Bratley', async ({ page }) => {
+  await page.goto('/percorso/aos-lezione-4-realtime');
+  await expect(page.getByRole('heading', { name: /Scheduling periodico/ })).toBeVisible();
+  await expect(page.locator('.desk-panel:not([hidden]) canvas')).toBeVisible();
+  await page.locator('.desk-tabs button').filter({ hasText: 'Laboratori' }).click();
+  const context = page.locator('.desk-context').getByLabel('Pagina PDF');
+  await expect(context).toHaveValue('4');
+
+  const periodic = page.locator('.desk-live-lab #periodici');
+  const next = periodic.getByRole('button', { name: 'Avanti', exact: true });
+  for (let step = 0; step < 6; step++) await next.click();
+  await expect(periodic.getByRole('heading', { name: 'Deadline mancata' })).toBeVisible();
+  await expect(periodic.getByText('Miss: B1')).toBeVisible();
+
+  const policy = periodic.getByLabel('Politica');
+  await policy.selectOption('edf');
+  await periodic.getByRole('slider', { name: 'Passaggio' }).press('End');
+  await expect(periodic.getByText('Nessun miss fino al cursore')).toBeVisible();
+  await periodic.getByLabel('Task set').selectOption('constrained');
+  await policy.selectOption('dm');
+  await expect(periodic.getByText('B1 esegue in [0, 1).')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Bratley e potatura' }).click();
+  await expect(context).toHaveValue('1');
+  const bratley = page.locator('.desk-live-lab #bratley');
+  await bratley.getByRole('button', { name: 'Avanti', exact: true }).click();
+  await expect(bratley.getByRole('heading', { name: 'Ramo potato' })).toBeVisible();
+  await bratley.getByRole('slider', { name: 'Passaggio' }).press('End');
+  await expect(bratley.getByRole('heading', { name: 'Schedule fattibile' })).toBeVisible();
 });
 
 test('AOS Realtime 3: PDF affiancato ed EDF con attesa pianificata', async ({ page }) => {

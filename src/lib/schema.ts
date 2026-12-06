@@ -164,6 +164,8 @@ export const simulationSchema = z
       'aos-realtime-deadline',
       'aos-edf',
       'aos-ebpf',
+      'aos-periodic',
+      'aos-bratley',
       'aos-flags',
       'aos-cpu-cache',
       'aos-virtqueue',
