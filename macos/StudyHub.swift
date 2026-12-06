@@ -3,7 +3,11 @@ import EventKit
 import WebKit
 
 final class StudyHub: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate, WKScriptMessageHandlerWithReply {
+#if LOCAL_PREVIEW
+    private let home = URL(string: "http://127.0.0.1:43635")!
+#else
     private let home = URL(string: "https://lm32-study-hub.vercel.app")!
+#endif
     private let verifying = CommandLine.arguments.contains("--verify")
     private var window: NSWindow!
     private var webView: WKWebView!
@@ -44,7 +48,9 @@ final class StudyHub: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKU
 
     @objc private func calendarChanged() {
         DispatchQueue.main.async { [weak self] in
-            guard let self, self.webView?.url?.host == self.home.host else { return }
+            guard let self, self.webView?.url?.host == self.home.host,
+                  self.webView?.url?.scheme == self.home.scheme,
+                  self.webView?.url?.port == self.home.port else { return }
             self.webView.evaluateJavaScript("window.dispatchEvent(new Event('studyhub-calendar-change'))")
         }
     }
@@ -52,8 +58,10 @@ final class StudyHub: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKU
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage,
                                replyHandler: @escaping (Any?, String?) -> Void) {
         let origin = message.frameInfo.securityOrigin
-        guard message.frameInfo.isMainFrame, origin.protocol == "https",
-              origin.host == home.host, origin.port == 0 || origin.port == 443,
+        let expectedPort = home.port ?? 443
+        let trustedPort = origin.port == expectedPort || (home.port == nil && origin.port == 0)
+        guard message.frameInfo.isMainFrame, origin.protocol == home.scheme,
+              origin.host == home.host, trustedPort,
               let command = message.body as? String, command == "connect" || command == "read" else {
             replyHandler(nil, "Richiesta calendario non valida.")
             return

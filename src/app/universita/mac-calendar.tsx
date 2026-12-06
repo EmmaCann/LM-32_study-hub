@@ -129,7 +129,7 @@ export function MacCalendar() {
         )}
       </div>
       {!supported && (
-        <p className={styles.calendarMessage}>Collegamento disponibile nell’app per Mac.</p>
+        <p className={styles.calendarMessage}>Per collegare Calendario, usa l’app Mac aggiornata.</p>
       )}
       {error && (
         <p className={styles.error} role="alert">

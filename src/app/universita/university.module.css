@@ -120,6 +120,20 @@ a.portal:hover {
   color: var(--accent);
 }
 
+.portalLogo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.portalLogo img {
+  object-fit: contain;
+}
+
 .portalCopy {
   display: grid;
   flex: 1;

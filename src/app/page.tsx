@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
-import { BookOpen, Library, PanelsTopLeft, UserRound } from 'lucide-react';
+import { BookOpen, Library } from 'lucide-react';
 import { Timetable } from './universita/timetable';
 import styles from './universita/university.module.css';
 
@@ -10,13 +11,13 @@ const portals = [
   {
     label: 'Portale studenti',
     description: 'Carriera, iscrizioni e servizi di ateneo.',
-    Icon: UserRound,
+    image: '/universita/portale-studenti.png',
     href: 'https://studenti.smartedu.unict.it/Login?ReturnUrl=%2f',
   },
   {
     label: 'Studium',
     description: 'Materiali e avvisi degli insegnamenti.',
-    Icon: PanelsTopLeft,
+    image: '/universita/studium.png',
     href: 'https://elearning.unict.it/login/index.php?loginredirect=1',
   },
 ];
@@ -45,11 +46,11 @@ export default function UniversityPage() {
           Collegamenti rapidi
         </h2>
         <ul className={styles.portals}>
-          {portals.map(({ label, description, Icon, href }) => (
+          {portals.map(({ label, description, image, href }) => (
             <li key={label}>
               <a className={styles.portal} href={href} target="_blank" rel="noopener noreferrer">
-                <span className={styles.portalIcon}>
-                  <Icon size={22} aria-hidden="true" />
+                <span className={styles.portalLogo}>
+                  <Image src={image} alt="" width={36} height={36} unoptimized />
                 </span>
                 <span className={styles.portalCopy}>
                   <strong>{label}</strong>
