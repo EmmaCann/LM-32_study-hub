@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { CalendarDays, MapPin, Pencil, Plus, Trash2 } from 'lucide-react';
 import { z } from 'zod';
+import { MacCalendar } from './mac-calendar';
 import styles from './university.module.css';
 
 const days = [
@@ -123,12 +124,14 @@ export function Timetable() {
           <h2 id="orario-universita" className={styles.sectionTitle}>
             Orario e aule
           </h2>
-          <p>Lezioni ricorrenti, ordinate per giorno e ora.</p>
+          <p>Calendario del Mac e lezioni aggiunte a mano.</p>
         </div>
         <button type="button" className={styles.primary} onClick={() => openEditor('new')}>
           <Plus size={18} aria-hidden="true" /> Aggiungi lezione
         </button>
       </div>
+
+      <MacCalendar />
 
       {editor && (
         <form className={styles.editor} key={selectedLesson?.id ?? 'new'} onSubmit={save}>
@@ -242,7 +245,7 @@ export function Timetable() {
           <span className={styles.portalIcon}>
             <CalendarDays size={23} aria-hidden="true" />
           </span>
-          <h3>Nessuna lezione in orario</h3>
+          <h3>Nessuna lezione aggiunta a mano</h3>
           <p>Aggiungi un insegnamento con giorno, orario e aula.</p>
         </div>
       )}

@@ -1,52 +1,78 @@
 .page {
   display: grid;
-  gap: clamp(24px, 4vw, 40px);
-  max-width: 1080px;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
+  grid-template-areas: 'hero hero' 'agenda links';
+  align-items: start;
+  gap: clamp(18px, 3vw, 32px);
+  max-width: 1200px;
   margin-inline: auto;
   font-size: 1rem;
 }
 
 .hero {
-  position: relative;
+  grid-area: hero;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
   gap: 20px;
   padding: clamp(24px, 4vw, 44px);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: linear-gradient(110deg, var(--surface) 30%, var(--soft));
+  border: 1px solid #335465;
+  border-radius: 20px;
+  color: #f3f8f6;
+  background:
+    radial-gradient(ellipse at 92% 10%, #316574 0%, transparent 58%),
+    linear-gradient(110deg, #102b38, #193e4e);
 }
 
 .hero h1 {
-  font-size: clamp(2.15rem, 5vw, 3.25rem);
-  margin: 0 0 6px;
+  font-size: clamp(2.6rem, 6vw, 4.75rem);
+  font-weight: 720;
+  letter-spacing: -0.06em;
+  margin: 0 0 8px;
 }
 
-.hero p,
 .scheduleHeader p,
 .empty p {
   margin: 0;
   color: var(--muted);
 }
 
-.heroIcon {
-  color: var(--accent);
+.hero p {
+  margin: 0;
+  color: #d3e2e4;
+  max-width: 42ch;
+}
+
+.hero .institution {
+  margin-bottom: 12px;
+  color: #a7d8df;
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
 }
 
 .heroActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
+  gap: 10px;
+}
+
+.heroActions .primary {
+  background: #d4eee9;
+  color: #122e39;
+}
+
+.heroActions .primary:hover {
+  background: #fff;
 }
 
 .heroActions .secondary {
-  background: var(--surface);
+  border-color: #70929d;
 }
 
 .heroActions .secondary:hover {
-  background: var(--soft);
+  background: #315564;
 }
 
 .sectionTitle {
@@ -54,10 +80,17 @@
   font-size: 1.4rem;
 }
 
+.links {
+  grid-area: links;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
 .portals {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 10px;
 }
 
 .portal {
@@ -66,10 +99,10 @@
   gap: 14px;
   height: 100%;
   min-height: 96px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--surface);
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--bg);
 }
 
 a.portal:hover {
@@ -94,20 +127,14 @@ a.portal:hover {
 }
 
 .portalCopy > span,
-.pending,
 .storage {
   color: var(--muted);
   font-size: 0.875rem;
 }
 
-.pending {
-  flex-shrink: 0;
-  padding: 3px 8px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-}
-
 .schedule {
+  grid-area: agenda;
+  min-width: 0;
   padding: clamp(16px, 3vw, 28px);
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -124,6 +151,76 @@ a.portal:hover {
 
 .scheduleHeader h2 {
   margin-bottom: 3px;
+}
+
+.calendar {
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.calendarHeader > svg {
+  color: var(--accent);
+}
+
+.calendarHeader > div {
+  flex: 1;
+}
+
+.calendarHeader p,
+.calendarMessage {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.calendarMessage {
+  margin-top: 10px;
+}
+
+.calendarEvents {
+  margin-top: 12px;
+}
+
+.calendarEvents li {
+  display: grid;
+  grid-template-columns: minmax(72px, max-content) minmax(0, 1fr);
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-block: 9px;
+}
+
+.calendarEvents li div {
+  display: grid;
+  overflow-wrap: anywhere;
+}
+
+.calendarEvents li div span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+}
+
+.calendarDate,
+.disconnect {
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
+.disconnect {
+  margin-top: 8px;
+  min-height: 36px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .primary,
@@ -297,16 +394,16 @@ a.portal:hover {
 }
 
 @media (max-width: 1050px) {
-  .portal {
-    flex-wrap: wrap;
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'hero' 'links' 'agenda';
+  }
+  .portals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 650px) {
-  .heroIcon {
-    display: none;
-  }
-
   .portals {
     grid-template-columns: 1fr;
   }
