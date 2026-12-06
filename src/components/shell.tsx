@@ -18,9 +18,13 @@ import {
   PanelLeftOpen,
   Play,
   Search,
+  Timer,
   X,
 } from 'lucide-react';
 import subjects from '@/content/subjects.json';
+import { studyTrackPath } from '@/lib/study-schema';
+
+const realtimePath = studyTrackPath('realtime');
 
 const groups = [
   {
@@ -36,6 +40,7 @@ const groups = [
     title: 'LE TUE MATERIE',
     links: [
       { href: '/aos', label: 'Sistemi operativi', Icon: Cpu },
+      { href: realtimePath, label: 'Real-time', Icon: Timer },
       { href: '/algoritmi', label: 'Algoritmi', Icon: Network },
       { href: '/cpp', label: 'Programmazione C++', Icon: Code2 },
       { href: '/ottimizzazione', label: 'Ottimizzazione', Icon: ChartNoAxesCombined },
@@ -51,7 +56,13 @@ const groups = [
   },
 ];
 
-export function Shell({ children }: { children: React.ReactNode }) {
+export function Shell({
+  children,
+  realtimePaths,
+}: {
+  children: React.ReactNode;
+  realtimePaths: string[];
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -60,9 +71,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const isTopicPath = isSubjectPath && segments.length >= 3;
   const isAosToolPath = pathname === '/aos/playground';
   const isCppToolPath = /^\/cpp\/(playground|esercitazioni|simulazioni)(\/|$)/.test(pathname);
+  const isRealtimePath =
+    pathname === realtimePath ||
+    realtimePaths.some((path) => pathname === path || pathname.startsWith(path + '/'));
 
   function isActive(href: string) {
     if (href === '/') return pathname === '/';
+    if (href === realtimePath) return isRealtimePath;
+    if (href === '/aos' && isRealtimePath) return false;
     if (subjects.some((s) => href === `/${s.id}`))
       return (
         pathname === href ||

@@ -5,7 +5,7 @@
   "chapter": {
     "id": "lezione-15",
     "title": "Lezione 3 Real-time - Scheduling dei job",
-    "order": 15
+    "order": 3
   },
   "slug": "scheduling-edf",
   "title": "EDF, preemption e CPU idle",

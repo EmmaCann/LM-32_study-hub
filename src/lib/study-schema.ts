@@ -120,16 +120,25 @@ export function lessonStatus(lesson: StudyLesson, progress: StudyProgress) {
   if (progress.visited[lesson.id]) return 'In corso';
   return 'Da iniziare';
 }
+export function studyTrackId({ subject, chapter }: Pick<StudyLesson, 'subject' | 'chapter'>) {
+  return subject === 'aos' && chapter === 'Real-time' ? 'realtime' : subject;
+}
+
+export function studyTrackPath(track: string) {
+  return track === 'realtime' ? '/aos/realtime' : `/${track}`;
+}
+
 export function recommendedLesson(lessons: StudyLesson[], progress: StudyProgress) {
   const available = (lesson: StudyLesson) =>
     lesson.availability === 'ready' && lessonStatus(lesson, progress) !== 'Completata';
   const last = lessons.find((l) => l.id === progress.lastLesson);
+  const track = last && studyTrackId(last);
   return (
     (last && available(last) ? last : undefined) ??
     lessons.find(
-      (l) => l.subject === last?.subject && l.order > (last?.order ?? -1) && available(l),
+      (l) => studyTrackId(l) === track && l.order > (last?.order ?? -1) && available(l),
     ) ??
-    lessons.find((l) => l.subject === last?.subject && available(l)) ??
+    lessons.find((l) => studyTrackId(l) === track && available(l)) ??
     lessons.find(available)
   );
 }

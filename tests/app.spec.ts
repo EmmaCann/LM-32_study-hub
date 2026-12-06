@@ -15,6 +15,7 @@ test('route, link interni, contenuti approvati e 404', async ({ page, request })
     '/biblioteca',
     '/aos/playground',
     '/aos',
+    '/aos/realtime',
     '/algoritmi',
     '/cpp',
     '/ottimizzazione',
@@ -62,7 +63,7 @@ test('catalogo e ricerca riflettono i contenuti approvati', async ({ page }) => 
   await expect(page).toHaveURL(/\/studio$/);
   await expect(page.getByRole('heading', { name: 'Il mio studio' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Le tue materie' })).toBeVisible();
-  await expect(page.locator('.portal-course')).toHaveCount(4);
+  await expect(page.locator('.portal-course')).toHaveCount(5);
   await expect(page.locator('.portal-resume')).toBeVisible();
   await page.goto('/ricerca');
   await page.getByRole('textbox').fill('contenuto-inesistente-xyz999');
@@ -100,7 +101,7 @@ test('breakpoint desktop, iPad, mobile e tema persistente', async ({ page }) => 
     [390, 844],
   ]) {
     await page.setViewportSize({ width, height });
-    for (const route of ['/', '/studio', '/aos', '/algoritmi', '/cpp', '/ottimizzazione']) {
+    for (const route of ['/', '/studio', '/aos', '/aos/realtime', '/algoritmi', '/cpp', '/ottimizzazione']) {
       await page.goto(route);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),

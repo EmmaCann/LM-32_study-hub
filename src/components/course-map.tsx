@@ -40,6 +40,7 @@ export function CourseMap({ lessons }: { lessons: StudyLesson[] }) {
             {lessons
               .filter((lesson) => lesson.chapter === group)
               .map((lesson) => {
+                const number = lesson.subject === 'aos' ? lesson.order : lessons.indexOf(lesson) + 1;
                 const status = lessonStatus(lesson, progress);
                 const complete = status === 'Completata';
                 const planned = lesson.availability === 'planned';
@@ -60,14 +61,14 @@ export function CourseMap({ lessons }: { lessons: StudyLesson[] }) {
                   >
                     <span
                       className="map-node"
-                      aria-label={`Tappa ${lessons.indexOf(lesson) + 1}: ${status}`}
+                      aria-label={`Tappa ${number}: ${status}`}
                     >
                       {complete ? (
                         <Check size={20} />
                       ) : planned ? (
                         <LockKeyhole size={17} />
                       ) : (
-                        String(lessons.indexOf(lesson) + 1).padStart(2, '0')
+                        String(number).padStart(2, '0')
                       )}
                     </span>
                     <article className="map-stop">

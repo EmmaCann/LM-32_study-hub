@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getCurriculum } from '@/lib/study-content';
 import { getTopics } from '@/lib/content';
+import { studyTrackId } from '@/lib/study-schema';
 import { LessonWorkspace } from '@/components/lesson-workspace';
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -38,7 +39,7 @@ export default async function LessonPage({
       key={lesson.id}
       lesson={lesson}
       courseLessons={lessons
-        .filter((l) => l.subject === lesson.subject)
+        .filter((l) => studyTrackId(l) === studyTrackId(lesson))
         .map((l) => ({ id: l.id, title: l.title }))}
       simulations={simulations}
       exercises={topics.flatMap((t) =>

@@ -5,7 +5,7 @@
   "chapter": {
     "id": "lezione-15-ebpf",
     "title": "Lezione 15 - Introduzione a eBPF",
-    "order": 16
+    "order": 15
   },
   "slug": "ciclo-di-vita",
   "title": "eBPF: dal load al tracepoint",

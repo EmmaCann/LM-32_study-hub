@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { Shell } from '@/components/shell';
 import { StudyStorageNotice } from '@/components/study-roadmap';
+import curriculum from '@/content/curriculum.json';
+import { getTopics } from '@/lib/content';
+import { studyTrackId } from '@/lib/study-schema';
 import 'katex/dist/katex.min.css';
 import './globals.css';
 import './study.css';
@@ -8,6 +11,16 @@ import './cpp/playground/playground.css';
 import '../simulations/aos-visual.css';
 import '../simulations/algoritmi-sorting.css';
 import './desk.css';
+
+const realtimeLessons = curriculum.lessons.filter((lesson) => studyTrackId(lesson) === 'realtime');
+const realtimeTopicIds = new Set(realtimeLessons.flatMap((lesson) => lesson.topicIds));
+const realtimePaths = [
+  ...realtimeLessons.map((lesson) => `/percorso/${lesson.id}`),
+  ...getTopics()
+    .filter(({ manifest }) => realtimeTopicIds.has(manifest.id))
+    .map(({ manifest }) => `/${manifest.subject}/${manifest.chapter.id}`),
+];
+
 export const metadata: Metadata = {
   title: { default: 'LM·32 Study Hub', template: '%s · LM·32' },
   description:
@@ -29,7 +42,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         />
       </head>
       <body>
-        <Shell>
+        <Shell realtimePaths={realtimePaths}>
           <StudyStorageNotice />
           {children}
         </Shell>

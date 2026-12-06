@@ -1,5 +1,6 @@
 import { CourseOverview, StudyPortal } from '@/components/study-portal';
 import { getCurriculum } from '@/lib/study-content';
+import { studyTrackId, studyTrackPath } from '@/lib/study-schema';
 import { StudyRoadmap } from '@/components/study-roadmap';
 import { TheorySimulation } from '@/components/theory-simulation';
 import Link from 'next/link';
@@ -139,14 +140,26 @@ export default async function Page({ params }: { params: Promise<{ segments: str
   }
   const subject = subjects.find((s) => s.id === first);
   if (!subject) notFound();
-  const subjectTopics = topics.filter((t) => t.manifest.subject === first);
   if (segments.length === 1)
     return (
       <CourseOverview
-        subjectId={first}
-        lessons={getCurriculum().filter((l) => l.subject === first)}
+        trackId={first}
+        lessons={getCurriculum().filter((l) => studyTrackId(l) === first)}
       />
     );
+  const subjectTopics = topics.filter((t) => t.manifest.subject === first);
+  const realtimeTopicIds = new Set(
+    first === 'aos'
+      ? getCurriculum()
+          .filter((l) => studyTrackId(l) === 'realtime')
+          .flatMap((l) => l.topicIds)
+      : [],
+  );
+  const isRealtime = subjectTopics.some(
+    ({ manifest }) => manifest.chapter.id === chapter && realtimeTopicIds.has(manifest.id),
+  );
+  const trackPath = studyTrackPath(isRealtime ? 'realtime' : first);
+  const trackLabel = isRealtime ? 'Real-time' : subject.short;
   if (segments.length <= 2) {
     const filtered = chapter
       ? subjectTopics.filter((t) => t.manifest.chapter.id === chapter)
@@ -160,7 +173,7 @@ export default async function Page({ params }: { params: Promise<{ segments: str
         <nav className="breadcrumbs" aria-label="Percorso">
           <Link href="/materie">Materie</Link>
           <span>/</span>
-          {chapter ? <Link href={`/${first}`}>{subject.short}</Link> : <span>{subject.short}</span>}
+          {chapter ? <Link href={trackPath}>{trackLabel}</Link> : <span>{trackLabel}</span>}
           {chapter && (
             <>
               <span>/</span>
@@ -216,14 +229,17 @@ export default async function Page({ params }: { params: Promise<{ segments: str
   }
   const topic = topics.find((t) => topicPath(t.manifest) === '/' + segments.join('/'));
   if (!topic) notFound();
+  const trackTopics = subjectTopics.filter(
+    ({ manifest }) => realtimeTopicIds.has(manifest.id) === isRealtime,
+  );
   const m = topic.manifest,
-    index = subjectTopics.findIndex((t) => t.manifest.id === m.id),
-    previous = subjectTopics[index - 1],
-    next = subjectTopics[index + 1];
+    index = trackTopics.findIndex((t) => t.manifest.id === m.id),
+    previous = trackTopics[index - 1],
+    next = trackTopics[index + 1];
   return (
     <>
       <nav className="breadcrumbs" aria-label="Percorso">
-        <Link href={`/${first}`}>{subject.short}</Link>
+        <Link href={trackPath}>{trackLabel}</Link>
         <span>/</span>
         <Link href={`/${first}/${chapter}`}>{m.chapter.title}</Link>
         <span>/</span>
@@ -232,7 +248,7 @@ export default async function Page({ params }: { params: Promise<{ segments: str
       <div className="article-layout">
         <article>
           <div className="article-header">
-            <div className="eyebrow">{subject.short}</div>
+            <div className="eyebrow">{trackLabel}</div>
             <h1>{m.title}</h1>
             <p className="lead">{m.description}</p>
             <div className="article-meta">

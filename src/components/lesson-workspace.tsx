@@ -22,7 +22,13 @@ import { LessonDocument } from './lesson-document';
 import { LessonVisit } from './study-roadmap';
 import { StudyAssessment, StudyActivityCard } from './study-assessment';
 import { ExerciseCard } from './exercise';
-import { activityKey, lessonStatus, type StudyLesson } from '@/lib/study-schema';
+import {
+  activityKey,
+  lessonStatus,
+  studyTrackId,
+  studyTrackPath,
+  type StudyLesson,
+} from '@/lib/study-schema';
 import { useStudyProgress } from '@/lib/study-store';
 import type { Exercise, Simulation } from '@/lib/schema';
 const Player = dynamic(() => import('@/simulations/registry').then((m) => m.SimulationPlayer), {
@@ -89,6 +95,7 @@ export function LessonWorkspace({
   ).length;
   const index = courseLessons.findIndex((l) => l.id === lesson.id);
   const next = courseLessons[index + 1];
+  const track = studyTrackId(lesson);
   function selectView(value: View) {
     if (value === 'labs' && reference) setPage(reference.page);
     const url = new URL(window.location.href);
@@ -143,18 +150,20 @@ export function LessonWorkspace({
     <div className={`lesson-desk course-${lesson.subject}`} data-view={view}>
       <LessonVisit id={lesson.id} />
       <div className="desk-commandbar">
-        <Link href={`/${lesson.subject}`} className="desk-back">
+        <Link href={studyTrackPath(track)} className="desk-back">
           <ArrowLeft size={16} />
           <span>Il percorso</span>
         </Link>
         <div className="desk-course-mark">
-          {lesson.subject === 'aos'
-            ? 'SISTEMI OPERATIVI'
-            : lesson.subject === 'cpp'
-              ? 'PROGRAMMAZIONE C++'
-              : lesson.subject === 'algoritmi'
-                ? 'ALGORITMI'
-                : 'OTTIMIZZAZIONE'}
+          {track === 'realtime'
+            ? 'REAL-TIME'
+            : track === 'aos'
+              ? 'SISTEMI OPERATIVI'
+              : track === 'cpp'
+                ? 'PROGRAMMAZIONE C++'
+                : track === 'algoritmi'
+                  ? 'ALGORITMI'
+                  : 'OTTIMIZZAZIONE'}
         </div>
         <label className="desk-switcher">
           <span>Lezione</span>

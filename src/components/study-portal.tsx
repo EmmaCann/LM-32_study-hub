@@ -16,13 +16,24 @@ import {
   Play,
   Route,
   Search,
+  Timer,
 } from 'lucide-react';
-import { lessonStatus, recommendedLesson, type StudyLesson } from '@/lib/study-schema';
+import {
+  lessonStatus,
+  recommendedLesson,
+  studyTrackId,
+  studyTrackPath,
+  type StudyLesson,
+} from '@/lib/study-schema';
 import { useStudyProgress } from '@/lib/study-store';
 import subjects from '@/content/subjects.json';
-const icons = { aos: Cpu, algoritmi: GitBranch, cpp: Code2, ottimizzazione: Route };
+const tracks = subjects.flatMap((subject) =>
+  subject.id === 'aos' ? [subject, { id: 'realtime', short: 'Real-time' }] : [subject],
+);
+const icons = { aos: Cpu, realtime: Timer, algoritmi: GitBranch, cpp: Code2, ottimizzazione: Route };
 const summaries = {
   aos: 'Dal processore al kernel. Guarda cosa succede, poi mettilo alla prova.',
+  realtime: 'Scheduling, deadline e garanzie temporali. Confronta le politiche sulle timeline.',
   algoritmi: 'Rendi visibile il ragionamento. Esplora strutture, costi e dipendenze.',
   cpp: 'Dai concetti al codice. Scrivi, compila e verifica il tuo programma.',
   ottimizzazione: 'Modelli, metodi e scelte. Il prossimo percorso da costruire.',
@@ -32,7 +43,7 @@ function CourseCard({
   lessons,
   index,
 }: {
-  subject: (typeof subjects)[number];
+  subject: (typeof tracks)[number];
   lessons: StudyLesson[];
   index: number;
 }) {
@@ -41,7 +52,7 @@ function CourseCard({
   const ready = lessons.filter((l) => l.availability === 'ready');
   const complete = ready.filter((l) => lessonStatus(l, progress) === 'Completata').length;
   return (
-    <Link href={`/${subject.id}`} className={`portal-course course-${subject.id}`}>
+    <Link href={studyTrackPath(subject.id)} className={`portal-course course-${subject.id}`}>
       <div className="portal-course-top">
         <span className="portal-course-icon">
           <Icon size={25} strokeWidth={1.5} />
@@ -58,9 +69,11 @@ function CourseCard({
             ? 'C++'
             : subject.id === 'aos'
               ? 'OS'
-              : subject.id === 'algoritmi'
-                ? 'ƒ(n)'
-                : '∇'}
+              : subject.id === 'realtime'
+                ? 'RT'
+                : subject.id === 'algoritmi'
+                  ? 'ƒ(n)'
+                  : '∇'}
         </span>
       </div>
       <span className="portal-overline">
@@ -68,9 +81,11 @@ function CourseCard({
           ? 'SCRIVI E SPERIMENTA'
           : subject.id === 'aos'
             ? 'ESPLORA IL SISTEMA'
-            : subject.id === 'algoritmi'
-              ? 'SEGUI IL RAGIONAMENTO'
-              : 'COSTRUISCI IL MODELLO'}
+            : subject.id === 'realtime'
+              ? 'SEGUI LE DEADLINE'
+              : subject.id === 'algoritmi'
+                ? 'SEGUI IL RAGIONAMENTO'
+                : 'COSTRUISCI IL MODELLO'}
       </span>
       <h2>{subject.short}</h2>
       <p>{summaries[subject.id as keyof typeof summaries]}</p>
@@ -147,12 +162,12 @@ export function StudyPortal({ lessons }: { lessons: StudyLesson[] }) {
         </Link>
       </div>
       <div className="portal-courses">
-        {subjects.map((s, i) => (
+        {tracks.map((s, i) => (
           <CourseCard
             key={s.id}
             subject={s}
             index={i}
-            lessons={lessons.filter((l) => l.subject === s.id)}
+            lessons={lessons.filter((l) => studyTrackId(l) === s.id)}
           />
         ))}
       </div>
@@ -171,22 +186,22 @@ export function StudyPortal({ lessons }: { lessons: StudyLesson[] }) {
 }
 export function CourseOverview({
   lessons,
-  subjectId,
+  trackId,
   embedded = false,
 }: {
   lessons: StudyLesson[];
-  subjectId: string;
+  trackId: string;
   embedded?: boolean;
 }) {
   const { progress } = useStudyProgress();
-  const subject = subjects.find((s) => s.id === subjectId)!;
+  const subject = tracks.find((s) => s.id === trackId)!;
   const Heading = embedded ? 'h2' : 'h1';
-  const Icon = icons[subjectId as keyof typeof icons] ?? BookOpen;
+  const Icon = icons[trackId as keyof typeof icons] ?? BookOpen;
   const next = recommendedLesson(lessons, progress);
   const ready = lessons.filter((l) => l.availability === 'ready');
   const complete = ready.filter((l) => lessonStatus(l, progress) === 'Completata').length;
   return (
-    <div className={`course-overview course-${subjectId}`}>
+    <div className={`course-overview course-${trackId}`}>
       <header className="course-cover">
         <span className="course-cover-symbol" aria-hidden="true">
           <Icon size={130} strokeWidth={0.7} />
@@ -198,7 +213,7 @@ export function CourseOverview({
           IL PERCORSO · {String(ready.length).padStart(2, '0')} LEZIONI
         </span>
         <Heading>{subject.short}</Heading>
-        <p>{summaries[subjectId as keyof typeof summaries]}</p>
+        <p>{summaries[trackId as keyof typeof summaries]}</p>
         {next && (
           <Link className="portal-primary" href={`/percorso/${next.id}`}>
             Continua il percorso <ArrowRight size={17} />
@@ -213,7 +228,7 @@ export function CourseOverview({
           </div>
         </div>
       </header>
-      {subjectId === 'cpp' && <CppNavigation />}
+      {trackId === 'cpp' && <CppNavigation />}
       <div className="portal-section-label">
         <div>
           <span className="portal-overline">LA STRADA, UN PASSO ALLA VOLTA</span>
@@ -239,7 +254,7 @@ export function AllCourses({ lessons }: { lessons: StudyLesson[] }) {
         </Link>
       </div>
       <div className="portal-subject-tabs" role="group" aria-label="Scegli materia">
-        {subjects.map((s) => (
+        {tracks.map((s) => (
           <button
             key={s.id}
             className={subject === s.id ? 'is-active' : ''}
@@ -252,9 +267,9 @@ export function AllCourses({ lessons }: { lessons: StudyLesson[] }) {
       </div>
       <CourseOverview
         key={subject}
-        subjectId={subject}
+        trackId={subject}
         embedded
-        lessons={lessons.filter((l) => l.subject === subject)}
+        lessons={lessons.filter((l) => studyTrackId(l) === subject)}
       />
     </>
   );

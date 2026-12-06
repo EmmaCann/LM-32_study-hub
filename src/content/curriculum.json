@@ -2599,7 +2599,7 @@
       "id": "aos-lezione-14",
       "subject": "aos",
       "chapter": "Real-time",
-      "order": 14,
+      "order": 1,
       "title": "Lezione 1-2 Real-time - Introduzione e modello dei task",
       "description": "Leggi uno schedule preemptive, calcola risposta e margine e interpreta l’utilizzazione dei task periodici.",
       "objectives": [
@@ -2735,7 +2735,7 @@
       "id": "aos-lezione-15",
       "subject": "aos",
       "chapter": "Real-time",
-      "order": 15,
+      "order": 3,
       "title": "Lezione 3 Real-time - Scheduling dei job",
       "description": "Confronta EDD e EDF, segui la coda dei job pronti e verifica quali strategie rispettano le deadline.",
       "objectives": [
@@ -2795,7 +2795,7 @@
       "id": "aos-lezione-15-ebpf",
       "subject": "aos",
       "chapter": "Percorso principale",
-      "order": 16,
+      "order": 15,
       "title": "Lezione 15 - Introduzione a eBPF",
       "description": "Segui il percorso da bytecode a programma collegato a un hook.",
       "objectives": [
@@ -2853,7 +2853,7 @@
       "id": "aos-lezione-4-realtime",
       "subject": "aos",
       "chapter": "Real-time",
-      "order": 17,
+      "order": 4,
       "title": "Lezione 4 Real-time - Scheduling periodico",
       "description": "Confronta le politiche di scheduling e segui la ricerca di uno schedule non preemptive.",
       "objectives": [

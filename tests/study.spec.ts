@@ -150,7 +150,7 @@ test('home, tema e spazi di studio responsive: desktop, iPad e telefono', async 
   await page.waitForLoadState('networkidle');
   await page.getByRole('main').getByRole('link', { name: 'Il mio studio', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Il mio studio' })).toBeVisible();
-  await expect(page.locator('.portal-course')).toHaveCount(4);
+  await expect(page.locator('.portal-course')).toHaveCount(5);
   await page.screenshot({ path: testInfo.outputPath('portal-desktop.png'), fullPage: true });
   await page.getByRole('button', { name: 'Tema scuro', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -238,6 +238,46 @@ test('AOS eBPF: appunti affiancati e due esiti del verifier', async ({ page }) =
   for (let step = 0; step < 3; step++) await next.click();
   await expect(lab.getByRole('heading', { name: 'Caricamento rifiutato' })).toBeVisible();
   await expect(next).toBeDisabled();
+});
+
+test('AOS e Real-time hanno elenchi e navigazione tra lezioni separati', async ({ page }) => {
+  await page.goto('/aos');
+  const map = page.getByRole('region', { name: 'Mappa del percorso' });
+  await expect(map.getByRole('link', { name: /Introduzione a eBPF/ })).toBeVisible();
+  await expect(map.locator('[data-lesson="aos-lezione-15-ebpf"] .map-node')).toHaveText('15');
+  await expect(map.getByRole('link', { name: /Real-time/ })).toHaveCount(0);
+
+  await page
+    .getByRole('navigation', { name: 'Navigazione principale' })
+    .getByRole('link', { name: 'Real-time', exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/aos\/realtime$/);
+  await expect(map.locator('.map-node')).toHaveText(['01', '03', '04']);
+  await map.getByRole('link', { name: /Lezione 3 Real-time/ }).click();
+  const select = page.getByLabel('Cambia lezione');
+  await expect(select.locator('option')).toHaveCount(3);
+  await expect(page.getByRole('link', { name: 'Il percorso', exact: true })).toHaveAttribute(
+    'href',
+    '/aos/realtime',
+  );
+  await expect(page.getByRole('link', { name: 'Prossima lezione' })).toHaveAttribute(
+    'href',
+    '/percorso/aos-lezione-4-realtime',
+  );
+  await expect(page.getByRole('link', { name: 'Real-time', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+
+  await page.goto('/percorso/aos-lezione-15-ebpf');
+  await expect(
+    page.getByLabel('Cambia lezione').locator('option', { hasText: 'Real-time' }),
+  ).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Prossima lezione' })).toHaveCount(0);
+
+  await page.goto('/percorso');
+  await page.getByRole('button', { name: 'Real-time', exact: true }).click();
+  await expect(map.locator('.map-node')).toHaveText(['01', '03', '04']);
 });
 
 test('AOS Realtime 4: appunti, confronto RM/DM/EDF e potatura di Bratley', async ({ page }) => {

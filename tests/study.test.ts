@@ -9,6 +9,7 @@ import {
   fragmentMatches,
   lessonStatus,
   recommendedLesson,
+  studyTrackId,
   mergeProgress,
   progressSchema,
 } from '../src/lib/study-schema';
@@ -24,6 +25,26 @@ test('Ripresa: continua la materia scelta dopo una verifica, senza cambiare cors
       passedAt: new Date().toISOString(),
     };
   assert.equal(recommendedLesson(lessons, p)?.id, 'aos-lezione-02');
+});
+test('AOS e Real-time usano numerazioni distinte e la ripresa resta nel percorso', () => {
+  const realtime = lessons.filter((lesson) => studyTrackId(lesson) === 'realtime');
+  assert.deepEqual(realtime.map((lesson) => [lesson.id, lesson.order]), [
+    ['aos-lezione-14', 1],
+    ['aos-lezione-15', 3],
+    ['aos-lezione-4-realtime', 4],
+  ]);
+  const ebpf = lessons.find((lesson) => lesson.id === 'aos-lezione-15-ebpf')!;
+  assert.equal(ebpf.order, 15);
+  const progress = emptyProgress();
+  for (const lesson of [realtime[1], ebpf]) {
+    progress.lastLesson = lesson.id;
+    for (const activity of lesson.activities)
+      progress.passed[activityKey(lesson.id, activity.id)] = {
+        signature: activity.signature,
+        passedAt: new Date().toISOString(),
+      };
+    assert.equal(studyTrackId(recommendedLesson(lessons, progress)!), studyTrackId(lesson));
+  }
 });
 test('Percorso: tutte le animazioni hanno teoria e le verifiche hanno riferimenti validi', () => {
   assert.ok(lessons.length >= 19);

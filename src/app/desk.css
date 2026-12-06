@@ -379,6 +379,10 @@ body {
   --course-color: #748eaa;
   --course-soft: #e8edf2;
 }
+.course-realtime {
+  --course-color: #8c82ac;
+  --course-soft: #eeebf4;
+}
 .course-algoritmi {
   --course-color: #b09971;
   --course-soft: #f0ece4;

@@ -4,8 +4,8 @@
   "subject": "aos",
   "chapter": {
     "id": "lezione-14",
-    "title": "Lezione 1 Real-time - Introduzione ai sistemi real-time",
-    "order": 14
+    "title": "Lezioni 1–2 Real-time - Introduzione e modello dei task",
+    "order": 1
   },
   "slug": "cpu-deadline",
   "title": "Velocità della CPU, lock e deadline",
