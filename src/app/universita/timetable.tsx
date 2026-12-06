@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
-import { CalendarDays, MapPin, Pencil, Plus, Trash2 } from 'lucide-react';
+import { MapPin, Pencil, Plus, Trash2 } from 'lucide-react';
 import { z } from 'zod';
 import { MacCalendar } from './mac-calendar';
 import styles from './university.module.css';
@@ -124,7 +124,6 @@ export function Timetable() {
           <h2 id="orario-universita" className={styles.sectionTitle}>
             Orario e aule
           </h2>
-          <p>Calendario del Mac e lezioni aggiunte a mano.</p>
         </div>
         <button type="button" className={styles.primary} onClick={() => openEditor('new')}>
           <Plus size={18} aria-hidden="true" /> Aggiungi lezione
@@ -189,8 +188,9 @@ export function Timetable() {
         </p>
       )}
 
-      {lessons.length ? (
+      {lessons.length > 0 && (
         <div className={styles.week}>
+          <h3 className={styles.manualHeading}>Lezioni aggiunte a mano</h3>
           {days.map((day) => {
             const daily = lessons
               .filter((lesson) => lesson.day === day)
@@ -240,16 +240,12 @@ export function Timetable() {
             );
           })}
         </div>
-      ) : (
-        <div className={styles.empty}>
-          <span className={styles.portalIcon}>
-            <CalendarDays size={23} aria-hidden="true" />
-          </span>
-          <h3>Nessuna lezione aggiunta a mano</h3>
-          <p>Aggiungi un insegnamento con giorno, orario e aula.</p>
-        </div>
       )}
-      <p className={styles.storage}>L’orario viene salvato in questa app o in questo browser.</p>
+      {(lessons.length > 0 || editor) && (
+        <p className={styles.storage}>
+          Le lezioni aggiunte a mano si salvano in questa app o in questo browser.
+        </p>
+      )}
     </section>
   );
 }

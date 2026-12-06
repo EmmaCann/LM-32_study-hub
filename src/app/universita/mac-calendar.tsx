@@ -17,11 +17,8 @@ const calendarSchema = z.array(
 );
 type CalendarEvent = z.infer<typeof calendarSchema>[number];
 
-const dayFormat = new Intl.DateTimeFormat('it-IT', {
-  weekday: 'short',
-  day: 'numeric',
-  month: 'short',
-});
+const weekdayFormat = new Intl.DateTimeFormat('it-IT', { weekday: 'long' });
+const monthFormat = new Intl.DateTimeFormat('it-IT', { month: 'long' });
 const timeFormat = new Intl.DateTimeFormat('it-IT', { hour: '2-digit', minute: '2-digit' });
 const preferenceKey = 'lm32-mac-calendar-connected';
 
@@ -51,6 +48,64 @@ function storePreference(connected: boolean) {
   } catch {
     // The connection stays available for this page when local storage is unavailable.
   }
+}
+
+function AgendaDays({ events }: { events: CalendarEvent[] }) {
+  const grouped = new Map<string, CalendarEvent[]>();
+  const ordered = [...events].sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+  for (const event of ordered) {
+    const key = new Date(event.start).toDateString();
+    const daily = grouped.get(key);
+    if (daily) daily.push(event);
+    else grouped.set(key, [event]);
+  }
+
+  return (
+    <ol className={styles.agendaDays} aria-label="Lezioni per giorno">
+      {Array.from(grouped, ([key, daily]) => {
+        const date = new Date(daily[0].start);
+        return (
+          <li className={styles.agendaDay} key={key}>
+            <h3 className={styles.agendaDate}>
+              <span className={styles.agendaDayNumber}>{date.getDate()}</span>
+              <span className={styles.agendaDayLabel}>
+                <strong>{weekdayFormat.format(date)}</strong>
+                <span>{monthFormat.format(date)}</span>
+              </span>
+            </h3>
+            <ul className={styles.calendarEvents}>
+              {daily.map((event) => (
+                <li key={event.id}>
+                  <span className={styles.calendarTime}>
+                    {event.allDay ? (
+                      'Tutto il giorno'
+                    ) : (
+                      <>
+                        <time dateTime={event.start}>
+                          {timeFormat.format(new Date(event.start))}
+                        </time>
+                        <span aria-hidden="true">–</span>
+                        <time dateTime={event.end}>{timeFormat.format(new Date(event.end))}</time>
+                      </>
+                    )}
+                  </span>
+                  <div className={styles.calendarEventCopy}>
+                    <strong>{event.title}</strong>
+                    {event.room && (
+                      <span>
+                        <MapPin size={14} aria-hidden="true" />
+                        {event.room}
+                      </span>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })}
+    </ol>
+  );
 }
 
 export function MacCalendar() {
@@ -108,7 +163,9 @@ export function MacCalendar() {
   return (
     <div className={styles.calendar}>
       <div className={styles.calendarHeader}>
-        <CalendarDays size={21} aria-hidden="true" />
+        <span className={styles.calendarIcon}>
+          <CalendarDays size={21} aria-hidden="true" />
+        </span>
         <div>
           <strong>Lezioni università</strong>
           <p>{agenda ? 'Prossimi 7 giorni' : 'Calendario del Mac'}</p>
@@ -129,7 +186,9 @@ export function MacCalendar() {
         )}
       </div>
       {!supported && (
-        <p className={styles.calendarMessage}>Per collegare Calendario, usa l’app Mac aggiornata.</p>
+        <p className={styles.calendarMessage}>
+          Per collegare Calendario, usa l’app Mac aggiornata.
+        </p>
       )}
       {error && (
         <p className={styles.error} role="alert">
@@ -138,29 +197,7 @@ export function MacCalendar() {
       )}
       {agenda &&
         (agenda.length ? (
-          <ul className={styles.calendarEvents}>
-            {agenda.map((event) => (
-              <li key={event.id}>
-                <span className={styles.calendarDate}>
-                  {dayFormat.format(new Date(event.start))}
-                </span>
-                <div>
-                  <strong>{event.title}</strong>
-                  <span>
-                    {event.allDay
-                      ? 'Tutto il giorno'
-                      : `${timeFormat.format(new Date(event.start))}–${timeFormat.format(new Date(event.end))}`}
-                  </span>
-                  {event.room && (
-                    <span>
-                      <MapPin size={14} aria-hidden="true" />
-                      {event.room}
-                    </span>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
+          <AgendaDays events={agenda} />
         ) : (
           <p className={styles.calendarMessage}>Nessun appuntamento nei prossimi 7 giorni.</p>
         ))}
