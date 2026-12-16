@@ -8,6 +8,12 @@ test('POPF: difetto isolato e ripristino mediato; IF fisico indipendente', () =>
     assert.equal(frames[2].values['IF virtuale guest'],0);
     assert.equal(frames.at(-1)!.values['IF virtuale guest'], corrected ? 1 : 0);
     assert.equal(frames.at(-1)!.values['IF atteso guest'],1);
+    assert.equal(frames[0].values['IF salvato'], undefined);
+    assert.equal(frames[1].values['IF salvato'], 1);
+    assert.deepEqual(frames.map((frame) => frame.irq), [
+      'not-arrived', 'not-arrived', 'not-arrived', 'arriving', 'pending',
+      corrected ? 'delivered' : 'pending',
+    ]);
   }
 });
 test('RISC-V: stesso stato finale per tre motori e tutti gli input; PC e x0', () => {

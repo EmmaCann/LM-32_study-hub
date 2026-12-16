@@ -1,14 +1,27 @@
 // Modelli didattici originali: nessun codice delle fonti eseguito.
 export type Frame = { title: string; detail: string; values: Record<string, string | number>; active: number; items?: string[] };
 export type Mode = 'interpretazione' | 'cache' | 'chaining';
-export function flagsTrace(corrected: boolean): Frame[] {
-  const base = { 'IF fisico host': 1, 'IF virtuale guest': 1, 'IF atteso guest': 1, 'IF salvato': 1 };
+type IrqState = 'not-arrived' | 'arriving' | 'pending' | 'delivered';
+export type FlagsFrame = Frame & { irq: IrqState };
+
+export function flagsTrace(corrected: boolean): FlagsFrame[] {
+  const base = { 'IF fisico host': 1, 'IF virtuale guest': 1, 'IF atteso guest': 1 };
+  const saved = { ...base, 'IF salvato': 1 };
+  const masked = { ...saved, 'IF virtuale guest': 0, 'IF atteso guest': 0 };
   return [
-    { title: 'Stato iniziale', detail: 'Modello storico: guest deprivilegiato con CPL > IOPL, nessuna estensione moderna. IF host è mantenuto a 1 dal monitor in questa dimostrazione.', values: base, active: 0 },
-    { title: 'PUSHF: salvataggio', detail: 'Per isolare POPF assumiamo che il valore salvato rappresenti correttamente IF virtuale = 1. Anche PUSHF richiederebbe attenzione in un VMM reale.', values: base, active: 0 },
-    { title: 'CLI: trap', detail: 'Il VMM intercetta CLI e porta IF virtuale a 0. Non disabilita gli interrupt fisici dell’host per tutta la sezione critica guest.', values: { ...base, 'IF virtuale guest': 0, 'IF atteso guest': 0 }, active: 1 },
-    { title: 'Sezione critica guest', detail: 'Il monitor trattiene la consegna degli interrupt virtuali mascherabili interessati. IF fisico e IF virtuale sono stati distinti.', values: { ...base, 'IF virtuale guest': 0, 'IF atteso guest': 0 }, active: 0 },
-    { title: corrected ? 'POPF: ripristino mediato' : 'POPF: bit ignorato senza trap', detail: corrected ? 'Con una riscrittura software del ripristino, il VMM viene informato e riporta IF virtuale a 1. Questo ramo rappresenta la correzione, non il comportamento di POPF non intercettata.' : 'Nel caso storico isolato, CPL > IOPL impedisce il ripristino di IF senza produrre la trap necessaria al VMM: IF virtuale resta 0 anziché 1. Non tutta POPF è ignorata.', values: { ...base, 'IF virtuale guest': corrected ? 1 : 0 }, active: corrected ? 1 : 0 },
+    { title: 'Stato iniziale', detail: 'Il guest può ricevere interrupt virtuali mascherabili. In questo modello anche IF fisico dell’host vale 1.', values: base, active: 0, irq: 'not-arrived' },
+    { title: 'PUSHF salva i flag', detail: 'Il guest salva IF = 1. Assumiamo che il salvataggio rappresenti correttamente lo stato virtuale, per isolare il caso di POPF.', values: saved, active: 0, irq: 'not-arrived' },
+    { title: 'CLI provoca una trap', detail: 'La CPU trasferisce il controllo al VMM. Il monitor imposta a 0 IF virtuale del guest. L’host conserva il proprio IF.', values: masked, active: 1, irq: 'not-arrived' },
+    { title: 'Arriva un interrupt virtuale', detail: 'Un evento raggiunge il controller virtuale mentre il guest è nella sezione critica. Con IF virtuale a 0, il controller lo registra in attesa.', values: masked, active: 0, irq: 'arriving' },
+    { title: 'L’interrupt attende', detail: 'L’IRQ è pendente. L’handler del guest potrà eseguirlo quando la consegna sarà abilitata. Il percorso dell’host continua separatamente.', values: masked, active: 0, irq: 'pending' },
+    {
+      title: corrected ? 'Il monitor ripristina IF' : 'POPF lascia l’IRQ in attesa',
+      detail: corrected
+        ? 'Il ripristino mediato informa il VMM. IF virtuale torna a 1 e, in questo modello, l’IRQ in attesa raggiunge l’handler del guest.'
+        : 'Il guest si aspetta IF = 1. Nel caso storico con CPL > IOPL, la scrittura di IF è ignorata senza trap. Il VMM conserva IF virtuale a 0 e l’IRQ rimane pendente.',
+      values: { ...saved, 'IF virtuale guest': corrected ? 1 : 0 }, active: corrected ? 1 : 0,
+      irq: corrected ? 'delivered' : 'pending',
+    },
   ];
 }
 export function cpuTrace(n: number, mode: Mode): Frame[] {

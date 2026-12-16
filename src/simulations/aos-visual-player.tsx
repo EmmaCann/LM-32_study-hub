@@ -36,9 +36,9 @@ export function useSceneClock(playing: boolean) {
 }
 export type VisualCheck = { label: string; ok: boolean; note?: string };
 type Transport = ReturnType<typeof useLabTransport>;
-export function VisualPlayer({id,title,frame,step,count,onStep,transport,options,scene,checks,legend,design='classic',subjectLabel='AOS / ESPLORAZIONE ANIMATA',detailPanel}: {
+export function VisualPlayer({id,title,frame,step,count,onStep,transport,options,scene,checks,legend,design='classic',subjectLabel='AOS / ESPLORAZIONE ANIMATA',detailPanel,guide}: {
   id:string;title:string;frame:Frame;step:number;count:number;onStep:(n:number)=>void;
-  transport:Transport;options:ReactNode;scene:ReactNode;checks:VisualCheck[];legend:string;design?:'classic'|'architecture';subjectLabel?:string;detailPanel?:ReactNode;
+  transport:Transport;options:ReactNode;scene:ReactNode;checks:VisualCheck[];legend:string;design?:'classic'|'architecture';subjectLabel?:string;detailPanel?:ReactNode;guide?:ReactNode;
 }) {
   const [expanded,setExpanded]=useState(false),[zoom,setZoom]=useState(1);
   const root=useRef<HTMLElement>(null);
@@ -56,6 +56,7 @@ export function VisualPlayer({id,title,frame,step,count,onStep,transport,options
     if(e.key==='ArrowLeft'){e.preventDefault();move(step-1);}
   }}>
     <header className="theatre-heading"><div><span className="eyebrow">{subjectLabel}</span><h3>{title}</h3></div><button type="button" className="theatre-expand" onClick={()=>setExpanded(!expanded)} aria-label={expanded?'Riduci scena':'Espandi scena'}>{expanded?<Minimize2 size={17}/>:<Maximize2 size={17}/>}<span>{expanded?'Riduci':'Espandi'}</span></button></header>
+    {guide && <div className="theatre-guide">{guide}</div>}
     <div className="aos-options theatre-options">{options}</div>
     <div className="theatre-layout">
       <div className="theatre-stage"><div className="theatre-viewport" style={{'--scene-zoom':zoom} as CSSProperties}>{scene}</div><div className="theatre-caption"><span>{legend}</span><div className="theatre-zoom"><button type="button" aria-label="Riduci zoom" disabled={zoom<=1} onClick={()=>setZoom(Math.max(1,zoom-.5))}><ZoomOut size={16}/></button><output>{Math.round(zoom*100)}%</output><button type="button" aria-label="Ingrandisci scena" disabled={zoom>=3} onClick={()=>setZoom(Math.min(3,zoom+.5))}><ZoomIn size={16}/></button></div></div></div>

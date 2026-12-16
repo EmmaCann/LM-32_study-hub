@@ -1,27 +1,48 @@
 'use client';
-import type { Frame, Mode } from './aos-models';
+import type { FlagsFrame, Frame, Mode } from './aos-models';
 import { MovingToken, NodeBox, Scene, Signal, Wire } from './aos-visual-player';
 const value=(f:Frame,k:string)=>Number(f.values[k]);
 
-export function FlagsScene({frame,step,playing}:{frame:Frame;step:number;playing:boolean}){
- const open=value(frame,'IF virtuale guest')===1,broken=step===4&&!open;
- return <Scene title="Due percorsi degli interrupt: host fisico e guest virtuale" playing={playing}>
-  <rect x="25" y="73" width="850" height="150" rx="20" className="domain-host"/><text x="45" y="100" className="scene-kicker">HOST · STATO FISICO</text>
-  <rect x="25" y="248" width="850" height="217" rx="20" className="domain-guest"/><text x="45" y="276" className="scene-kicker">GUEST DEPRIVILEGIATO · STATO MANTENUTO DAL MONITOR</text>
-  <NodeBox x={50} y={120} title="Timer fisico" sub="Evento hardware" w={175} tone="teal"/>
-  <NodeBox x={685} y={120} title="Handler host" sub="IF fisico = 1" w={165} tone="teal" active/>
-  <Wire d="M225 162 H680" active tone="teal" label="L’host continua a ricevere i propri interrupt" x={260} y={145}/>
-  {playing&&<Signal path="M225 162 H680"/>}
-  <NodeBox x={50} y={325} title="Controller virtuale" sub={step>=3?'Interrupt in arrivo':'Stato del guest'} w={205} tone="violet"/>
-  <NodeBox x={690} y={325} title="Handler guest" sub={open?'Consegna abilitata':'Consegna trattenuta'} w={165} tone="violet" active={open}/>
-  <Wire d="M255 365 H690" active={open} tone={broken?'red':'violet'}/>
-  <g className={`interrupt-gate ${open?'gate-open':'gate-closed'}`} style={{transformOrigin:'595px 365px',transform:`rotate(${open?-70:0}deg)`}}><rect x="588" y="326" width="14" height="78" rx="5"/></g>
-  <text x="595" y="424" textAnchor="middle" className={`scene-title ${broken?'text-error':''}`}>IF virtuale = {open?'1':'0'}</text>
-  <MovingToken x={step<3?290:open?772:550} y={365} label="IRQ" tone={open?'violet':'amber'}/>
-  <g opacity={step>0?1:0} className="scene-fade"><MovingToken x={step===4?480:490} y={step===4?315:215} label="IF salvato: 1" tone="amber"/></g>
-  <text x="280" y="455" className="scene-small">{step===1?'PUSHF → salvataggio':step===2?'CLI → trap → IF virtuale = 0':step===4?broken?'POPF ignorata: il monitor non vede il ripristino':'Ripristino mediato: il cancello si riapre':''}</text>
-  {broken&&<g className="scene-warning"><rect x="280" y="35" width="470" height="32" rx="8"/><text x="515" y="57" textAnchor="middle">Stato atteso = 1, stato virtuale = 0: equivalenza violata</text></g>}
- </Scene>;
+const irqLabel = {
+  'not-arrived': 'Nessun IRQ',
+  arriving: 'IRQ appena arrivato',
+  pending: 'IRQ in attesa',
+  delivered: 'IRQ consegnato',
+};
+
+export function FlagsScene({ frame, playing }: { frame: FlagsFrame; playing: boolean }) {
+  const open = value(frame, 'IF virtuale guest') === 1;
+  const broken = value(frame, 'IF atteso guest') !== value(frame, 'IF virtuale guest');
+  const irqX = frame.irq === 'delivered' ? 770 : frame.irq === 'pending' ? 540 : 280;
+  const savedIF = frame.values['IF salvato'];
+  return <Scene title="Percorsi degli interrupt dell’host e del guest" playing={playing}>
+    <rect x="25" y="73" width="850" height="150" rx="20" className="domain-host" />
+    <text x="45" y="100" className="scene-kicker">HOST · STATO FISICO</text>
+    <NodeBox x={50} y={120} title="Timer fisico" sub="Evento hardware" w={175} tone="teal" />
+    <NodeBox x={685} y={120} title="Handler host" sub="IF fisico = 1" w={165} tone="teal" active />
+    <Wire d="M225 162 H680" active tone="teal" label="L’host continua a ricevere i propri interrupt" x={260} y={145} />
+    {playing && <Signal path="M225 162 H680" />}
+
+    <rect x="25" y="248" width="850" height="217" rx="20" className="domain-guest" />
+    <text x="45" y="276" className="scene-kicker">GUEST · STATO VIRTUALE</text>
+    {savedIF !== undefined && <MovingToken x={435} y={302} label={`IF salvato: ${savedIF}`} tone="amber" />}
+    <NodeBox x={50} y={325} title="Controller virtuale" sub={irqLabel[frame.irq]} w={197} tone="violet" active={frame.irq === 'arriving'} />
+    <NodeBox x={690} y={325} title="Handler guest" sub={frame.irq === 'delivered' ? 'IRQ gestito' : 'Nessun IRQ gestito'} w={165} tone="violet" active={frame.irq === 'delivered'} />
+    <Wire d="M247 365 H690" active={frame.irq === 'delivered'} tone={broken ? 'red' : 'violet'} />
+    <g className={`interrupt-gate ${open ? 'gate-open' : 'gate-closed'}`} style={{ transformOrigin: '595px 365px', transform: `rotate(${open ? -70 : 0}deg)` }}>
+      <rect x="588" y="326" width="14" height="78" rx="5" />
+    </g>
+    {frame.irq !== 'not-arrived' && <g data-irq-state={frame.irq}>
+      <MovingToken x={irqX} y={365} label="IRQ" small tone={frame.irq === 'delivered' ? 'violet' : 'amber'} />
+    </g>}
+    <text x="595" y="434" textAnchor="middle" className={`scene-title ${broken ? 'text-error' : ''}`}>
+      IF virtuale = {open ? '1' : '0'}
+    </text>
+    {broken && <g className="scene-warning">
+      <rect x="268" y="35" width="490" height="32" rx="8" />
+      <text x="513" y="57" textAnchor="middle">Il guest si aspetta IF = 1. Il VMM vede ancora IF = 0.</text>
+    </g>}
+  </Scene>;
 }
 
 export function CpuScene({frame,step,n,mode,playing}:{frame:Frame;step:number;n:number;mode:Mode;playing:boolean}){
