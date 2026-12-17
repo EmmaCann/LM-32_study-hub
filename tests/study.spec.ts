@@ -22,11 +22,11 @@ test('lezione: PDF automatico, indice e cambio lezione senza caricamenti manuali
     await page.getByRole('button', { name: 'Indice della lezione', exact: true }).click();
   await page
     .locator('.desk-outline-scroll')
-    .getByRole('button', { name: /POPF e soluzioni/ })
+    .getByRole('button', { name: /POPF e il limite di x86 classico/ })
     .click();
   await expect(
     page.locator('.desk-panel:not([hidden])').getByLabel('Pagina PDF', { exact: true }),
-  ).toHaveValue('11');
+  ).toHaveValue('9');
   await page.getByLabel('Cambia lezione', { exact: true }).selectOption('aos-lezione-12');
   await expect(page).toHaveURL(/aos-lezione-12$/);
   await expect(page.locator('.desk-panel:not([hidden]) canvas')).toBeVisible();

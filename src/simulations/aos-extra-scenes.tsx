@@ -1,7 +1,7 @@
 'use client';
 import type { Frame } from './aos-models';
 import type { AddressMode } from './aos-extra-models';
-import { MovingToken, NodeBox, Scene, Signal, useSceneClock, Wire } from './aos-visual-player';
+import { MovingToken, NodeBox, Scene, Signal, Wire } from './aos-visual-player';
 
 export function DecodeScene({word,step,playing}:{word:number;step:number;playing:boolean}){
  const fields=[['funct7',25,7,'violet'],['rs2',20,5,'teal'],['rs1',15,5,'blue'],['funct3',12,3,'amber'],['rd',7,5,'pink'],['opcode',0,7,'cyan']] as const;
@@ -20,19 +20,19 @@ export function DecodeScene({word,step,playing}:{word:number;step:number;playing
  </Scene>;
 }
 
-export function TimerScene({mips,period,playing,step}:{mips:number;period:number;playing:boolean;step:number}){
- const t=useSceneClock(playing)*.35,duration=6000/mips,load=Math.min(1,t/duration),updates=Math.floor(t/period),on=updates%2===1;
+export function TimerScene({mips,period,step,updates}:{mips:number;period:number;step:number;updates:number}){
+ const duration=6000/mips,load=step>0?1:0,on=updates===1;
  const range=Math.max(period*2,duration*2),scale=540/range;
- return <Scene title="Due scale temporali: carico CPU, timer periodico e LED" playing={playing}>
+ return <Scene title="Due scale temporali: carico CPU, timer periodico e LED">
   <text x="35" y="42" className="scene-kicker">TEMPO VIRTUALE ILLUSTRATO · IL PC HOST HA UN ALTRO OROLOGIO</text>
-  <g className="timer-dial"><circle cx="195" cy="209" r="102"/><circle cx="195" cy="209" r="88" className="dial-face"/>{Array.from({length:12},(_,i)=><line key={i} x1="195" y1="116" x2="195" y2="125" style={{transformOrigin:'195px 209px',transform:`rotate(${i*30}deg)`}}/>)}<g className="timer-hand" style={{transformOrigin:'195px 209px',transform:`rotate(${t/period*360}deg)`}}><line x1="195" y1="209" x2="195" y2="133"/><circle cx="195" cy="209" r="8"/></g></g>
+  <g className="timer-dial"><circle cx="195" cy="209" r="102"/><circle cx="195" cy="209" r="88" className="dial-face"/>{Array.from({length:12},(_,i)=><line key={i} x1="195" y1="116" x2="195" y2="125" style={{transformOrigin:'195px 209px',transform:`rotate(${i*30}deg)`}}/>)}<g className="timer-hand" style={{transformOrigin:'195px 209px',transform:`rotate(${updates*360}deg)`}}><line x1="195" y1="209" x2="195" y2="133"/><circle cx="195" cy="209" r="8"/></g></g>
   <text x="195" y="338" textAnchor="middle" className="scene-title">TIM2 · un giro = {period} ms</text><text x="195" y="361" textAnchor="middle" className="scene-small">84 MHz → PSC 8399 → ARR {period*10-1}</text>
-  <Wire d="M310 209 H610" active tone="amber" label="update → handler → commuta PA5" x={333} y={185}/>
-  {playing&&<Signal path="M310 209 H610" tone="amber"/>}
+  <Wire d="M310 209 H610" active={updates>0} tone="amber" label="update → handler → commuta PA5" x={333} y={185}/>
+  {updates>0 && <text x="458" y="235" textAnchor="middle" className="scene-title" data-timer-updates={updates}>{updates} {updates===1 ? 'update · acceso' : 'update · spento'}</text>}
   <g className={`led-device ${on?'led-on':''}`}><rect x="635" y="100" width="210" height="219" rx="20"/><circle cx="740" cy="203" r="55" className="led-halo"/><circle cx="740" cy="203" r="33" className="led-bulb"/><text x="740" y="143" textAnchor="middle" className="scene-kicker">USCITA PA5</text><text x="740" y="277" textAnchor="middle" className="scene-title">{on?'LED acceso':'LED spento'}</text></g>
   <text x="740" y="345" textAnchor="middle" className="scene-small">Un ciclo completo = {period*2} ms virtuali</text>
   <rect x="35" y="390" width="830" height="83" rx="13" className="scene-paper"/>
-  <text x="50" y="415" className="scene-title">Carico CPU: 6M istruzioni</text><rect x="50" y="431" width="180" height="15" rx="6" className="workload-track"/><rect x="50" y="431" width={180*load} height="15" rx="6" className="workload-progress"/><text x="50" y="464" className="scene-small">{duration} ms a {mips} MIPS · {load===1?'completato':'in esecuzione'}</text>
+  <text x="50" y="415" className="scene-title">Carico CPU: 6M istruzioni</text><rect x="50" y="431" width="180" height="15" rx="6" className="workload-track"/><rect x="50" y="431" width={180*load} height="15" rx="6" className="workload-progress"/><text x="50" y="464" className="scene-small">{duration} ms a {mips} MIPS · {load===1?'completato':'da eseguire'}</text>
   <line x1="290" y1="445" x2="830" y2="445" className="timeline-axis"/><rect x="290" y="426" width={Math.max(4,duration*scale)} height="18" rx="4" className="workload-progress"/>
   {[1,2].map(i=><g key={i}><line x1={290+period*i*scale} y1="414" x2={290+period*i*scale} y2="449" className="timer-tick"/><text x={290+period*i*scale} y="467" textAnchor="end" className="scene-small">{period*i} ms</text></g>)}
   <text x="290" y="407" className="scene-small">Durata del carico vs update del timer · fase {step+1}</text>

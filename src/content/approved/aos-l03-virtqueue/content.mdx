@@ -1,13 +1,17 @@
-## Come esplorare
-Mantieni otto richieste e cambia la dimensione del gruppo. Segui available, used e recupero dei buffer. Confronta i contatori delle notifiche.
+## Segui otto richieste nella virtqueue
+
+Lascia otto richieste e scegli gruppi da una. Avanza fino al primo kick. Quale indice ha pubblicato il guest? Segui il buffer fino alla comparsa del completamento nello used ring: da quel momento il driver può recuperarlo.
+
+Ripeti con gruppi da quattro. Le richieste restano otto, ma ora bastano due kick per pubblicarle tutte nella politica simulata. Confronta il contatore dei kick con quello delle richieste completate. Una notifica può annunciare più buffer.
+
+## Dal segnale fisico all’handler guest
+
+Nel laboratorio sugli interrupt individua il passo in cui la richiesta risulta pendente. Se il guest ha mascherato gli interrupt, la richiesta aspetta. Distingui la successiva consegna dall’EOI, con cui l’handler segnala la fine del servizio al controller.
+
+## Segui due accessi alla RAM
+
+Nel laboratorio sugli indirizzi segui prima una lettura della CPU guest, da GVA a GPA a HPA. Passa poi al dispositivo e confronta una richiesta DMA autorizzata con una bloccata. Quale componente verifica i permessi del dispositivo? È la IOMMU: la CPU potrebbe accedere alla pagina anche se il DMA è vietato.
 
 ## Ambito del modello
-Un kick e una notifica di completamento per gruppo: una politica didattica, non una garanzia di Virtio. Non rappresenta wraparound o layout binario dei ring. Ordinamento della memoria e proprietà dei buffer sono esplicitati nei passaggi. Nessuna equivalenza automatica fra notifiche, interrupt e VM exit.
 
-## Altre esplorazioni della lezione
-
-Dall?interrupt fisico all?handler guest: Segui attesa, consegna e EOI nel modello senza accelerazione del controller.
-
-CPU e DMA: percorsi distinti: Confronta GVA/GPA/HPA e IOVA, con accesso DMA consentito oppure bloccato.
-
-Valori e percorsi didattici coerenti con gli appunti: non sono benchmark o misure del sistema reale.
+La simulazione usa un kick e una notifica di completamento per gruppo. Una configurazione virtio reale può sopprimere notifiche. Il conteggio dei kick da solo non determina quante VM exit si producono. Il modello segue la proprietà dei buffer e l’ordine di pubblicazione, senza rappresentare il layout binario o il riavvolgimento degli indici.

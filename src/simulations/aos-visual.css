@@ -49,3 +49,7 @@
 .theatre-guide li + li {
   margin-top: .25rem;
 }
+
+.timer-dial .timer-hand {
+  transition: transform 650ms cubic-bezier(.25,.7,.2,1);
+}

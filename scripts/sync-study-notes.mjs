@@ -39,9 +39,11 @@ for (const lesson of curriculum.lessons) {
   if (!document) continue;
   const standardFilename = /^Appunti_(AOS|Algoritmi|CPP)_Lezione-\d+(?:-\d+)?\.pdf$/;
   const realtimeFilename = /^Appunti_AOS_Lezione \d+(?:-\d+)? Realtime\.pdf$/;
+  const regeneratedAosFilename = /^Appunti_AOS_Lezione-\d+(?:-\d+)?-rigenerata\.pdf$/;
   const allowedFilename =
     standardFilename.test(document.filename) ||
-    (lesson.subject === 'aos' && realtimeFilename.test(document.filename));
+    (lesson.subject === 'aos' &&
+      (realtimeFilename.test(document.filename) || regeneratedAosFilename.test(document.filename)));
   if (!folders[lesson.subject] || !allowedFilename)
     throw new Error(`Documento non ammesso: ${lesson.id}`);
   const candidates = find(path.join(root, folders[lesson.subject]), document.filename);

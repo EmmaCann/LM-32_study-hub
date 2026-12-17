@@ -1,6 +1,7 @@
 'use client';
 import { useState, type ReactNode } from 'react';
 import { cpuTrace, flagsTrace, kvmTrace, queueTrace, type Mode } from './aos-models';
+import { LessonTwoGuide } from './aos-lesson-two-guide';
 import { CpuScene, FlagsScene, KvmScene, QueueScene } from './aos-core-scenes';
 import { useLabTransport, VisualPlayer, type VisualCheck } from './aos-visual-player';
 export const aosComponents=['aos-flags','aos-cpu-cache','aos-virtqueue','aos-kvm-run'] as const;
@@ -50,5 +51,5 @@ export function AosLab({id,title,component}:{id:string;title:string;component:Ao
  {component==='aos-virtqueue'&&<label>Richieste per gruppo<select aria-label="Richieste per gruppo" value={batch} onChange={e=>choose(()=>setBatch(Number(e.target.value)))}>{[1,2,4,8].map(i=><option key={i}>{i}</option>)}</select></label>}
  {component==='aos-kvm-run'&&<label>Seconda exit<select aria-label="Seconda exit" value={userExit?'user':'kernel'} onChange={e=>choose(()=>setUserExit(e.target.value==='user'))}><option value="user">I/O nel VMM userspace</option><option value="kernel">Gestita internamente da KVM</option></select></label>}
  </>;
- return <VisualPlayer design="architecture" id={id} title={title} frame={frame} step={step} count={frames.length} onStep={setStep} transport={transport} options={options} guide={flagFrames ? <FlagsGuide/> : undefined} scene={scene} checks={checks} legend={legend}/>;
+ return <VisualPlayer design="architecture" id={id} title={title} frame={frame} step={step} count={frames.length} onStep={setStep} transport={transport} options={options} guide={flagFrames ? <FlagsGuide/> : component==='aos-cpu-cache' ? <LessonTwoGuide example="cache"/> : undefined} scene={scene} checks={checks} legend={legend}/>;
 }

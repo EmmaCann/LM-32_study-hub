@@ -19,8 +19,8 @@
         {
           "topicId": "aos-l01-flags",
           "simulationId": "if-fisico-virtuale",
-          "page": 11,
-          "section": "Il limite di x86: POPF"
+          "page": 9,
+          "section": "POPF e il limite di x86 classico"
         }
       ],
       "activities": [
@@ -78,51 +78,51 @@
       ],
       "document": {
         "id": "aos-lezione-01-appunti",
-        "title": "Appunti - Lezione 1 - Fondamenti della virtualizzazione",
-        "filename": "Appunti_AOS_Lezione-01.pdf",
-        "fingerprint": "505c0e5afb1169dfe7be1e24d29fc89f6f5b8e459bf7976acd49ff6a8c6a6323",
-        "pages": 15
+        "title": "Appunti - Lezione 1 - Fondamenti della virtualizzazione (rigenerata)",
+        "filename": "Appunti_AOS_Lezione-01-rigenerata.pdf",
+        "fingerprint": "e5917aacd2d736bd50b11a76abc3f4e849a0b34b88b3538a6d62c07f8bb5cc22",
+        "pages": 12
       },
       "sections": [
         {
           "id": "sezione-1",
-          "page": 1,
-          "title": "Che cosa viene virtualizzato"
+          "title": "La macchina che il guest vede",
+          "page": 1
         },
         {
           "id": "sezione-2",
-          "page": 3,
-          "title": "Livelli, architetture e tecniche"
+          "title": "A quale livello si virtualizza",
+          "page": 2
         },
         {
           "id": "sezione-3",
-          "page": 5,
-          "title": "Isolamento e microVM"
+          "title": "Isolamento e prevedibilità",
+          "page": 4
         },
         {
           "id": "sezione-4",
-          "page": 6,
-          "title": "QEMU e KVM"
+          "title": "Seguire una VM dentro QEMU/KVM",
+          "page": 5
         },
         {
           "id": "sezione-5",
-          "page": 8,
-          "title": "Protezione e privilegi"
+          "title": "Perché la CPU genera una trap",
+          "page": 7
         },
         {
           "id": "sezione-6",
-          "page": 10,
-          "title": "Trap-and-emulate"
+          "title": "Trap-and-emulate e Popek–Goldberg",
+          "page": 8
         },
         {
           "id": "sezione-7",
-          "page": 11,
-          "title": "POPF e soluzioni"
+          "title": "POPF e il limite di x86 classico",
+          "page": 9
         },
         {
           "id": "sezione-8",
-          "page": 13,
-          "title": "Ambiente di laboratorio"
+          "title": "Preparare l'ambiente di laboratorio",
+          "page": 11
         }
       ]
     },
@@ -144,19 +144,19 @@
         {
           "topicId": "aos-l02-cpu-cache",
           "simulationId": "esecuzione-riscv",
-          "page": 4,
-          "section": "Traduzione dinamica"
+          "page": 5,
+          "section": "Traduzione dinamica e riuso"
         },
         {
           "topicId": "aos-l02-cpu-cache",
           "simulationId": "campi-riscv",
           "page": 2,
-          "section": "Il piccolo interprete RISC-V"
+          "section": "Il piccolo interprete RISC‑V"
         },
         {
           "topicId": "aos-l02-cpu-cache",
           "simulationId": "tempo-virtuale-timer",
-          "page": 10,
+          "page": 11,
           "section": "Timer, interrupt e tempo virtuale"
         }
       ],
@@ -215,51 +215,61 @@
       ],
       "document": {
         "id": "aos-lezione-02-appunti",
-        "title": "Appunti - Lezione 2 - Emulazione e traduzione dinamica",
-        "filename": "Appunti_AOS_Lezione-02.pdf",
-        "fingerprint": "a3fc18d0e4a38f40fb5b8d16f01ed3c967899285f1ec69509fa6963942f6833e",
-        "pages": 16
+        "title": "Appunti - Lezione 2 - Emulazione e traduzione dinamica (rigenerata)",
+        "filename": "Appunti_AOS_Lezione-02-rigenerata.pdf",
+        "fingerprint": "73f8e4af099e26a81aeb944f427c89771ccf7a1a2ce7c1f7efd4e17efd00a8f2",
+        "pages": 18
       },
       "sections": [
         {
           "id": "sezione-1",
-          "page": 1,
-          "title": "Emulare una CPU"
+          "title": "Modello di CPU e memoria",
+          "page": 1
         },
         {
           "id": "sezione-2",
-          "page": 2,
-          "title": "Interprete RISC-V"
+          "title": "Il piccolo interprete RISC‑V",
+          "page": 2
         },
         {
           "id": "sezione-3",
-          "page": 4,
-          "title": "Traduzione dinamica"
+          "title": "Traduzione dinamica e riuso",
+          "page": 5
         },
         {
           "id": "sezione-4",
-          "page": 6,
-          "title": "Modelli di macchina QEMU"
+          "title": "QEMU in user e system mode",
+          "page": 7
         },
         {
           "id": "sezione-5",
-          "page": 8,
-          "title": "Emulazione embedded"
+          "title": "Renode e la scheda NUCLEO",
+          "page": 9
         },
         {
           "id": "sezione-6",
-          "page": 10,
-          "title": "Timer e tempo virtuale"
+          "title": "Timer, interrupt e tempo virtuale",
+          "page": 11
+        },
+        {
+          "id": "demo-laboratorio",
+          "title": "Dalla demo al laboratorio",
+          "page": 13
         },
         {
           "id": "sezione-7",
-          "page": 12,
-          "title": "Binary translation"
+          "title": "Binary translation su x86",
+          "page": 14
         },
         {
           "id": "sezione-8",
-          "page": 13,
-          "title": "Paravirtualizzazione"
+          "title": "Xen e paravirtualizzazione",
+          "page": 14
+        },
+        {
+          "id": "clock-spinlock-io",
+          "title": "Clock, spinlock e I/O",
+          "page": 16
         }
       ]
     },
@@ -353,8 +363,8 @@
       "document": {
         "id": "aos-lezione-03-appunti",
         "title": "Appunti - Lezione 3 - Virtualizzazione hardware e I/O",
-        "filename": "Appunti_AOS_Lezione-03.pdf",
-        "fingerprint": "9a742660dbe3988d8e98dbfb92235dda1edc7e2b70fbecddd8b19e58b0ee5c32",
+        "filename": "Appunti_AOS_Lezione-03-rigenerata.pdf",
+        "fingerprint": "c29af3cc5ab490f8febb5268ccccb6620850775a7e675ab08fbcbf012244509a",
         "pages": 18
       },
       "sections": [
@@ -2774,14 +2784,46 @@
         }
       ],
       "sections": [
-        { "id": "prevedibilita", "title": "Dalla prevedibilità allo scheduling", "page": 1 },
-        { "id": "anomalie", "title": "Anomalie di scheduling", "page": 2 },
-        { "id": "ammissione", "title": "Garanzia e controllo di ammissione", "page": 4 },
-        { "id": "politiche", "title": "Tassonomia e politiche generiche", "page": 4 },
-        { "id": "edd", "title": "EDD per arrivi simultanei", "page": 6 },
-        { "id": "edf", "title": "EDF per arrivi generici", "page": 7 },
-        { "id": "edf-senza-preemption", "title": "EDF senza preemption", "page": 8 },
-        { "id": "riferimenti", "title": "Riferimenti", "page": 9 }
+        {
+          "id": "prevedibilita",
+          "title": "Dalla prevedibilità allo scheduling",
+          "page": 1
+        },
+        {
+          "id": "anomalie",
+          "title": "Anomalie di scheduling",
+          "page": 2
+        },
+        {
+          "id": "ammissione",
+          "title": "Garanzia e controllo di ammissione",
+          "page": 4
+        },
+        {
+          "id": "politiche",
+          "title": "Tassonomia e politiche generiche",
+          "page": 4
+        },
+        {
+          "id": "edd",
+          "title": "EDD per arrivi simultanei",
+          "page": 6
+        },
+        {
+          "id": "edf",
+          "title": "EDF per arrivi generici",
+          "page": 7
+        },
+        {
+          "id": "edf-senza-preemption",
+          "title": "EDF senza preemption",
+          "page": 8
+        },
+        {
+          "id": "riferimenti",
+          "title": "Riferimenti",
+          "page": 9
+        }
       ],
       "document": {
         "id": "aos-lezione-15-appunti",
@@ -2833,13 +2875,41 @@
         }
       ],
       "sections": [
-        { "id": "estendere-il-kernel", "title": "Perché estendere il kernel", "page": 1 },
-        { "id": "ciclo-di-vita", "title": "Dal sorgente all’esecuzione", "page": 2 },
-        { "id": "hook-e-contesto", "title": "Scegliere hook e contesto", "page": 3 },
-        { "id": "demo-execve", "title": "Le demo su execve e la portabilità", "page": 4 },
-        { "id": "verifier", "title": "Il verifier", "page": 5 },
-        { "id": "mappe", "title": "Mappe, concorrenza e ring buffer", "page": 6 },
-        { "id": "esercitazione", "title": "Materiali ed esercitazione", "page": 7 }
+        {
+          "id": "estendere-il-kernel",
+          "title": "Perché estendere il kernel",
+          "page": 1
+        },
+        {
+          "id": "ciclo-di-vita",
+          "title": "Dal sorgente all’esecuzione",
+          "page": 2
+        },
+        {
+          "id": "hook-e-contesto",
+          "title": "Scegliere hook e contesto",
+          "page": 3
+        },
+        {
+          "id": "demo-execve",
+          "title": "Le demo su execve e la portabilità",
+          "page": 4
+        },
+        {
+          "id": "verifier",
+          "title": "Il verifier",
+          "page": 5
+        },
+        {
+          "id": "mappe",
+          "title": "Mappe, concorrenza e ring buffer",
+          "page": 6
+        },
+        {
+          "id": "esercitazione",
+          "title": "Materiali ed esercitazione",
+          "page": 7
+        }
       ],
       "document": {
         "id": "aos-lezione-15-ebpf-appunti",
@@ -2897,14 +2967,46 @@
         }
       ],
       "sections": [
-        { "id": "bratley", "title": "Ricerca offline e algoritmo di Bratley", "page": 1 },
-        { "id": "ldf", "title": "LDF con vincoli di precedenza", "page": 2 },
-        { "id": "cyclic-executive", "title": "Task periodici e cyclic executive", "page": 3 },
-        { "id": "priorita", "title": "Priorità, RM, DM ed EDF", "page": 4 },
-        { "id": "confronto-rm-edf", "title": "Lo stesso carico con RM ed EDF", "page": 4 },
-        { "id": "fasi", "title": "Fasi e istante critico", "page": 5 },
-        { "id": "garanzia", "title": "Utilizzazione e test di garanzia", "page": 6 },
-        { "id": "esercizi", "title": "Esercizi assegnati e riferimenti", "page": 7 }
+        {
+          "id": "bratley",
+          "title": "Ricerca offline e algoritmo di Bratley",
+          "page": 1
+        },
+        {
+          "id": "ldf",
+          "title": "LDF con vincoli di precedenza",
+          "page": 2
+        },
+        {
+          "id": "cyclic-executive",
+          "title": "Task periodici e cyclic executive",
+          "page": 3
+        },
+        {
+          "id": "priorita",
+          "title": "Priorità, RM, DM ed EDF",
+          "page": 4
+        },
+        {
+          "id": "confronto-rm-edf",
+          "title": "Lo stesso carico con RM ed EDF",
+          "page": 4
+        },
+        {
+          "id": "fasi",
+          "title": "Fasi e istante critico",
+          "page": 5
+        },
+        {
+          "id": "garanzia",
+          "title": "Utilizzazione e test di garanzia",
+          "page": 6
+        },
+        {
+          "id": "esercizi",
+          "title": "Esercizi assegnati e riferimenti",
+          "page": 7
+        }
       ],
       "document": {
         "id": "aos-lezione-4-realtime-appunti",
@@ -3339,7 +3441,9 @@
         "Spiega come il raddoppio limita gli aggiornamenti dei rappresentanti."
       ],
       "availability": "ready",
-      "topicIds": ["algoritmi-l10-alberi-unione"],
+      "topicIds": [
+        "algoritmi-l10-alberi-unione"
+      ],
       "theory": [
         {
           "topicId": "algoritmi-l10-alberi-unione",
@@ -3360,11 +3464,17 @@
           "type": "choice",
           "title": "La mediana nello split",
           "prompt": "In un B-albero con t = 3, quale chiave sale al padre quando dividi il figlio pieno [2, 5, 8, 12, 16]?",
-          "options": ["5", "8", "12"],
+          "options": [
+            "5",
+            "8",
+            "12"
+          ],
           "answer": "8",
           "explanation": "La terza chiave sale al padre. A sinistra rimangono [2, 5] e a destra si spostano [12, 16].",
           "required": true,
-          "hints": ["Dopo lo split ciascuna metà deve avere t − 1 chiavi."]
+          "hints": [
+            "Dopo lo split ciascuna metà deve avere t − 1 chiavi."
+          ]
         },
         {
           "id": "fusione-figli-minimi",
@@ -3379,27 +3489,59 @@
           "answer": "Fondi il figlio con un fratello adiacente e il separatore del padre",
           "explanation": "Un fratello con due chiavi è al minimo. La fusione con il separatore del padre produce un nodo con cinque chiavi.",
           "required": true,
-          "hints": ["Per un prestito, il fratello deve avere almeno t chiavi."]
+          "hints": [
+            "Per un prestito, il fratello deve avere almeno t chiavi."
+          ]
         },
         {
           "id": "raddoppio-rappresentante",
           "type": "choice",
           "title": "Il limite dei cambi di rappresentante",
           "prompt": "Con 32 elementi, quante volte al massimo può cambiare rappresentante un elemento che nasce in un singoletto usando l’unione pesata?",
-          "options": ["4", "5", "31"],
+          "options": [
+            "4",
+            "5",
+            "31"
+          ],
           "answer": "5",
           "explanation": "Ad ogni cambio la dimensione dell’insieme almeno raddoppia. Dopo cinque cambi è almeno 32.",
           "required": true,
-          "hints": ["Segui le dimensioni minime a partire da 1."]
+          "hints": [
+            "Segui le dimensioni minime a partire da 1."
+          ]
         }
       ],
       "sections": [
-        { "id": "inserimento", "title": "Inserimento nei B-alberi", "page": 1 },
-        { "id": "cancellazione", "title": "Cancellazione nei B-alberi", "page": 4 },
-        { "id": "liste-circolari", "title": "Insiemi disgiunti con liste circolari", "page": 5 },
-        { "id": "unione-pesata", "title": "Unione pesata e costo ammortizzato", "page": 6 },
-        { "id": "foreste", "title": "Introduzione alle foreste", "page": 7 },
-        { "id": "fonti", "title": "Fonti e punto di ripresa", "page": 7 }
+        {
+          "id": "inserimento",
+          "title": "Inserimento nei B-alberi",
+          "page": 1
+        },
+        {
+          "id": "cancellazione",
+          "title": "Cancellazione nei B-alberi",
+          "page": 4
+        },
+        {
+          "id": "liste-circolari",
+          "title": "Insiemi disgiunti con liste circolari",
+          "page": 5
+        },
+        {
+          "id": "unione-pesata",
+          "title": "Unione pesata e costo ammortizzato",
+          "page": 6
+        },
+        {
+          "id": "foreste",
+          "title": "Introduzione alle foreste",
+          "page": 7
+        },
+        {
+          "id": "fonti",
+          "title": "Fonti e punto di ripresa",
+          "page": 7
+        }
       ],
       "document": {
         "id": "algoritmi-lezione-10-appunti",
@@ -3468,12 +3610,36 @@
         }
       ],
       "sections": [
-        { "id": "foreste", "title": "Insiemi disgiunti come foreste", "page": 1 },
-        { "id": "rappresentazioni", "title": "Grafi e rappresentazioni", "page": 3 },
-        { "id": "bfs", "title": "BFS · visita in ampiezza", "page": 5 },
-        { "id": "dfs", "title": "DFS · visita in profondità", "page": 6 },
-        { "id": "ordinamento-topologico", "title": "DAG e ordinamento topologico", "page": 9 },
-        { "id": "fonti", "title": "Fonti e punto di ripresa", "page": 10 }
+        {
+          "id": "foreste",
+          "title": "Insiemi disgiunti come foreste",
+          "page": 1
+        },
+        {
+          "id": "rappresentazioni",
+          "title": "Grafi e rappresentazioni",
+          "page": 3
+        },
+        {
+          "id": "bfs",
+          "title": "BFS · visita in ampiezza",
+          "page": 5
+        },
+        {
+          "id": "dfs",
+          "title": "DFS · visita in profondità",
+          "page": 6
+        },
+        {
+          "id": "ordinamento-topologico",
+          "title": "DAG e ordinamento topologico",
+          "page": 9
+        },
+        {
+          "id": "fonti",
+          "title": "Fonti e punto di ripresa",
+          "page": 10
+        }
       ],
       "document": {
         "id": "algoritmi-lezione-11-appunti",

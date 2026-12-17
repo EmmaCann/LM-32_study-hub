@@ -14,6 +14,7 @@ test('MIPS modifica il carico virtuale, ARR il periodo timer; LED ha periodo dop
   assert.equal(t[1].values['Durata carico virtuale (ms)'],6000/p);
   assert.equal(t[2].values.ARR,ms*10-1);
   assert.equal(t[3].values['Ciclo LED virtuale (ms)'],2*ms);
+  assert.deepEqual(t.map(frame=>frame.values['Update TIM2']),[0,0,0,1,2]);
   assert.equal(t.at(-1)!.values['Tempo host'],'non deducibile');
  }
 });

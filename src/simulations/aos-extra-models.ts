@@ -5,13 +5,13 @@ export function decodeTrace(word: number): Frame[] {
 }
 export function timingTrace(mips: number, periodMs: number): Frame[] {
   if (![50,100,200].includes(mips) || ![125,500,1000,4000].includes(periodMs)) throw new RangeError('Parametri non supportati');
-  const common={'Prestazione modello (MIPS)':mips,'Istruzioni del carico':6000000,'Durata carico virtuale (ms)':6000000/(mips*1000),'Periodo TIM2 virtuale (ms)':periodMs};
+  const common={'Prestazione modello (MIPS)':mips,'Istruzioni del carico':6000000,'Durata carico virtuale (ms)':6000000/(mips*1000),'Periodo TIM2 virtuale (ms)':periodMs,'Update TIM2':0};
   return [
     {title:'Scegliere il modello temporale',detail:'Il carico didattico ha sei milioni di istruzioni. MIPS esprime istruzioni per secondo virtuale: non è il clock fisico della scheda.',active:0,values:common},
     {title:'Attribuire tempo alle istruzioni',detail:`t = N / (P × 10⁶): il carico occupa ${common['Durata carico virtuale (ms)']} ms virtuali. Cambiare P modifica questa stima; non misura il tempo trascorso sul PC.`,active:0,values:common},
     {title:'Configurare il timer',detail:'TIM2 usa 84 MHz e PSC = 8399: il contatore avanza a 10 kHz. ARR + 1 stabilisce il numero di conteggi per update. Cambiare MIPS non cambia da solo questa configurazione del timer.',active:1,values:{...common,'PSC':8399,'ARR':periodMs*10-1}},
-    {title:'Osservare update e LED',detail:`Un update ogni ${periodMs} ms virtuali commuta il LED. Un ciclo completo acceso/spento dura ${2*periodMs} ms. Il modello non include ritardi degli handler o eventi persi.`,active:2,values:{...common,'Ciclo LED virtuale (ms)':2*periodMs}},
-    {title:'Distinguere le misure',detail:'Il tempo host dipende dal PC e dalla sincronizzazione dell’emulatore. Il tempo fisico dipende da hardware e carico. Non sono ricavabili da questi soli MIPS: questa vista non garantisce latenze o WCET.',active:3,values:{...common,'Tempo host':'non deducibile','Tempo fisico scheda':'da misurare'}},
+    {title:'Osservare update e LED',detail:`Un update ogni ${periodMs} ms virtuali commuta il LED. Un ciclo completo acceso/spento dura ${2*periodMs} ms. Il modello non include ritardi degli handler o eventi persi.`,active:2,values:{...common,'Update TIM2':1,'Ciclo LED virtuale (ms)':2*periodMs}},
+    {title:'Il secondo update spegne il LED',detail:`A ${2*periodMs} ms virtuali arriva il secondo update e il LED torna spento. Il tempo trascorso sul PC e quello misurato sulla scheda sono altre misure.`,active:3,values:{...common,'Update TIM2':2,'Ciclo LED virtuale (ms)':2*periodMs,'Tempo host':'non deducibile','Tempo fisico scheda':'da misurare'}},
   ];
 }
 export function interruptTrace(masked: boolean): Frame[] {
