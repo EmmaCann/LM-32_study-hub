@@ -1,5 +1,13 @@
-## Cambia una condizione e osserva l’esito
+## Segui lo stesso processo nelle due viste
 
-Scegli un esperimento, prevedi il risultato e premi **Prova configurazione**. Poi cambia una condizione e confronta: stesso `getpid()` ma `ps` diverso con la vecchia procfs; file HOST o BOX secondo la root; `ping` bloccato dal link o dalla rotta; `bind` negato con la sola copia `cap_t` modificata e consentito dopo l’applicazione al thread.
+Conserva i tag A e B come riferimento mentre cambi configurazione. Prima di premere **Prova configurazione**, prevedi quale PID riporterà il processo e quali righe mostrerà ps. Ripeti cambiando soltanto procfs: il numero restituito da getpid() rimane lo stesso, mentre ps legge la vista esposta dal filesystem montato.
 
-I tag A/B conservano le identità dei task. Le richieste seguono riferimenti, file e collegamenti visibili nel diagramma. Per la rete esterna funzionante il modello assume predisposti anche inoltro e percorso di ritorno. Nessun comando o privilegio reale viene eseguito sul dispositivo. Su schermi piccoli il diagramma si può scorrere o ingrandire.
+## Segui il percorso di un file e di un pacchetto
+
+Nella scena della radice, parti dallo stesso nome di file e verifica se raggiungi HOST o BOX. Nella scena di rete, controlla prima il link fra gli endpoint, poi la rotta verso la destinazione. Per il percorso esterno il modello assume che siano predisposti anche inoltro e via di ritorno.
+
+## Quando cambia il privilegio effettivo?
+
+Nel modello del bind, confronta lo stato del thread con la copia cap_t preparata dal programma. Prova la richiesta dopo aver modificato solo la copia e poi dopo averla applicata al thread. Il controllo del kernel usa lo stato effettivo al momento della richiesta.
+
+Le prove agiscono sul modello simulato. Su uno schermo piccolo puoi scorrere o ingrandire il diagramma per seguire gli oggetti.

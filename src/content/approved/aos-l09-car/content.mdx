@@ -1,9 +1,13 @@
-## Prima di sperimentare
+## Segui un campione dal radar al freno
 
-Scegli un esperimento car qui sotto e modifica una condizione; formula una previsione prima di avanzare. Gli altri modelli sono nella sezione [Simulazioni](/simulazioni).
+Prima di avanzare, prevedi se il campione arriverà al destinatario e se brake lo accetterà. Nel codice, setup_network prepara il collegamento e setns associa il processo alla vista di rete configurata. Il controllo della sorgente e quello sull’età del dato rispondono a domande diverse.
 
-I modelli rappresentano accessi ordinari e tempi ipotetici: nessun comando Linux viene eseguito. La soluzione car disponibile non riduce le capabilities, quindi il modello di isolamento non certifica la sicurezza del codice fornito.
+## Individua il file che ciascun servizio legge
 
-## Dal modello al codice
+Nel confronto fra i filesystem segui prima una lettura dal lower, poi una modifica nella vista privata. Quale upper contiene la nuova versione? Prima di riavviare il servizio, prevedi quale copia troverà attraverso la propria radice. Nel codice i passaggi corrispondono a prepare_layers, al mount di OverlayFS e al successivo execv.
 
-Rete: setup_network e setns. File: prepare_layers, mount ed execv. Risorse: cpu.max e i due clock di brake. Costruzione: controlla le dipendenze fra setns, cgroup.procs, unshare e pivot_root. Quest'ultimo completa la soluzione fornita ed era rinviato nella trascrizione.
+## Leggi le due misure di tempo
+
+Sulla linea temporale separa esecuzione e attesa. Il tempo CPU cresce durante l’esecuzione; il tempo di risposta comprende anche l’attesa dal rilascio. Il throttling dell’infotainment indica l’esaurimento della sua quota. Per verificare la scadenza del freno osserva invece quando termina la sua attivazione.
+
+I tempi del modello sono illustrativi. La soluzione fornita conserva privilegi che un runtime destinato a carichi non fidati dovrebbe ridurre.

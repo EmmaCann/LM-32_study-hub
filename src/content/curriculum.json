@@ -1064,9 +1064,9 @@
       "document": {
         "id": "aos-lezione-08-appunti",
         "title": "Appunti - Lezione 8 - Namespace e capabilities",
-        "filename": "Appunti_AOS_Lezione-08.pdf",
-        "fingerprint": "41072ec139f657e03d67d723acf3acc3e9340e3276f2dedbfad8b436a865bbdf",
-        "pages": 18
+        "filename": "Appunti_AOS_Lezione-08-rigenerata.pdf",
+        "fingerprint": "9d7918950cd2cfcbf42cee626df7eabbb8c346bba7925f37d132af1fe5bd1608",
+        "pages": 19
       },
       "sections": [
         {
@@ -1086,7 +1086,7 @@
         },
         {
           "id": "sezione-4",
-          "page": 5,
+          "page": 6,
           "title": "Mount e radice"
         },
         {
@@ -1101,7 +1101,7 @@
         },
         {
           "id": "sezione-7",
-          "page": 12,
+          "page": 13,
           "title": "Capabilities"
         },
         {
@@ -1192,19 +1192,19 @@
       "document": {
         "id": "aos-lezioni-09-10-appunti",
         "title": "Appunti - Lezioni 9-10 - Isolare i servizi di car",
-        "filename": "Appunti_AOS_Lezione-09-10.pdf",
-        "fingerprint": "8f9dbb53b22ffc2ce63d6646b4fef313c31277983daca6f75063293a6de78a7b",
+        "filename": "Appunti_AOS_Lezione-09-10-rigenerata.pdf",
+        "fingerprint": "bce02ad5fced2621d7328f018996fc2f40ddc6a6437b062ff3c261de4b694714",
         "pages": 19
       },
       "sections": [
         {
           "id": "sezione-1",
-          "page": 1,
+          "page": 2,
           "title": "Servizi car e isolamento"
         },
         {
           "id": "sezione-2",
-          "page": 2,
+          "page": 3,
           "title": "Flusso dei dati"
         },
         {
@@ -1234,7 +1234,7 @@
         },
         {
           "id": "sezione-8",
-          "page": 14,
+          "page": 13,
           "title": "OverlayFS"
         },
         {
