@@ -444,7 +444,7 @@
         {
           "topicId": "aos-l04-kvm-run",
           "simulationId": "memory-slot",
-          "page": 8,
+          "page": 9,
           "section": "RAM guest, memory slot e indirizzi"
         }
       ],
@@ -502,8 +502,8 @@
       "document": {
         "id": "aos-lezione-04-appunti",
         "title": "Appunti - Lezione 4 - KVM e mini-VMM",
-        "filename": "Appunti_AOS_Lezione-04.pdf",
-        "fingerprint": "6081439129cd1ad59df52d123beb77f52a166efb9f1a71e434b3423665c422c6",
+        "filename": "Appunti_AOS_Lezione-04-rigenerata.pdf",
+        "fingerprint": "b188e2608c8208f5238d2158a4a9e0ad227f4cb5e6f9a457d686061a72b72ba0",
         "pages": 17
       },
       "sections": [
@@ -524,17 +524,17 @@
         },
         {
           "id": "sezione-4",
-          "page": 10,
+          "page": 11,
           "title": "Creazione vCPU e kvm_run"
         },
         {
           "id": "sezione-5",
-          "page": 11,
+          "page": 12,
           "title": "Codice guest"
         },
         {
           "id": "sezione-6",
-          "page": 12,
+          "page": 13,
           "title": "Ciclo userspace e I/O"
         },
         {
@@ -544,7 +544,7 @@
         },
         {
           "id": "sezione-8",
-          "page": 16,
+          "page": 17,
           "title": "Limiti del mini-VMM"
         }
       ]
@@ -567,19 +567,19 @@
         {
           "topicId": "aos-l05-baremetal",
           "simulationId": "elf-in-memoria",
-          "page": 2,
+          "page": 3,
           "section": "Compilare, collegare, caricare e avviare"
         },
         {
           "topicId": "aos-l05-baremetal",
           "simulationId": "lettura-pit",
-          "page": 7,
+          "page": 8,
           "section": "Il PIT: leggere un contatore che continua a scendere"
         },
         {
           "topicId": "aos-l05-baremetal",
           "simulationId": "pause-vcpu",
-          "page": 9,
+          "page": 11,
           "section": "La CPU è sempre disponibile?"
         }
       ],
@@ -638,9 +638,9 @@
       "document": {
         "id": "aos-lezione-05-appunti",
         "title": "Appunti - Lezione 5 - Firmware, PIT e disponibilità della CPU",
-        "filename": "Appunti_AOS_Lezione-05.pdf",
-        "fingerprint": "371492cb7ab83f4fc18c6949abc9fc5e4b45663d139881e4865b321a559f0497",
-        "pages": 13
+        "filename": "Appunti_AOS_Lezione-05-rigenerata.pdf",
+        "fingerprint": "cdad5ea07bada2889f2f30c416c9e432586186b81ff37cf0c18d65c07fb5a389",
+        "pages": 14
       },
       "sections": [
         {
@@ -650,42 +650,42 @@
         },
         {
           "id": "sezione-2",
-          "page": 2,
+          "page": 3,
           "title": "Compilazione, collegamento e caricamento"
         },
         {
           "id": "sezione-3",
-          "page": 4,
+          "page": 5,
           "title": "Spazio indirizzabile e RAM"
         },
         {
           "id": "sezione-4",
-          "page": 5,
+          "page": 7,
           "title": "Preparazione di KVM"
         },
         {
           "id": "sezione-5",
-          "page": 6,
+          "page": 7,
           "title": "Porte I/O"
         },
         {
           "id": "sezione-6",
-          "page": 7,
+          "page": 8,
           "title": "Lettura del PIT"
         },
         {
           "id": "sezione-7",
-          "page": 8,
+          "page": 10,
           "title": "Misurare il tempo"
         },
         {
           "id": "sezione-8",
-          "page": 9,
+          "page": 11,
           "title": "Disponibilità della CPU"
         },
         {
           "id": "sezione-9",
-          "page": 10,
+          "page": 12,
           "title": "Interpretare i confronti"
         }
       ]

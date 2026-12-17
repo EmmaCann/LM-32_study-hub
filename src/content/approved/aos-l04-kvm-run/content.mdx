@@ -1,11 +1,13 @@
-## Come esplorare
-Dopo la prima exit risolta nel kernel, scegli se anche la seconda resta in KVM oppure richiede il VMM userspace. Confronta tre contatori distinti.
+## Segui una chiamata a KVM_RUN
+
+Alla prima uscita osserva dove si trova il controllo: il guest si è fermato, ma il thread del monitor è ancora dentro la chiamata. KVM risolve l’evento e fa ripartire il guest. Quale contatore è cresciuto? Quale passaggio vedresti da userspace?
+
+Ripeti la seconda uscita nelle due configurazioni. Se l’evento resta nel kernel, il guest riparte senza restituire il controllo al monitor. Se serve la periferica emulata, segui la restituzione al VMM: il monitor legge il motivo, serve l’I/O e richiama KVM_RUN. Confronta a fine percorso i contatori delle exit, dei ritorni e delle chiamate.
+
+## Trova il byte nel memory slot
+
+Scegli un indirizzo interno allo slot. Sottrai la base guest per ottenere l’offset e aggiungilo alla base virtuale host. Prevedi poi che cosa accade al primo indirizzo oltre lo slot: per quel byte questa regione non fornisce alcuna corrispondenza. Il confine si controlla prima di usare il puntatore.
 
 ## Ambito del modello
-Una vCPU e due eventi scelti; esclusi segnali, errori e rischedulazione. Per l’I/O userspace il VMM legge exit_reason e richiama KVM_RUN: non modifica indiscriminatamente RIP. Il percorso di una causa dipende dalla configurazione.
 
-## Altre esplorazioni della lezione
-
-Memory slot: stessi byte, indirizzi diversi: Controlla i limiti dello slot e calcola il corrispondente puntatore host virtuale.
-
-Valori e percorsi didattici coerenti con gli appunti: non sono benchmark o misure del sistema reale.
+La simulazione segue una vCPU e due eventi in una configurazione didattica. Nella demo completa entrano in gioco anche segnali, errori e rischedulazione. I contatori descrivono passaggi di controllo e non misurano il tempo trascorso.
