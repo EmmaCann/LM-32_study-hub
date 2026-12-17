@@ -726,7 +726,7 @@
         {
           "topicId": "aos-l06-partition",
           "simulationId": "colori-cache",
-          "page": 11,
+          "page": 12,
           "section": "Cache coloring e interferenze"
         }
       ],
@@ -785,9 +785,9 @@
       "document": {
         "id": "aos-lezione-06-appunti",
         "title": "Appunti - Lezione 6 - Partizionamento statico e comunicazione",
-        "filename": "Appunti_AOS_Lezione-06.pdf",
-        "fingerprint": "4bed7ce63e42b51f043cc3da3ecdd1ba8fd3462176eb30a59c2c93ae2a76283d",
-        "pages": 15
+        "filename": "Appunti_AOS_Lezione-06-rigenerata.pdf",
+        "fingerprint": "8e8b07fabed5349314d968b244e5f024d5c9100723b800214ca8839915728507",
+        "pages": 16
       },
       "sections": [
         {
@@ -827,17 +827,17 @@
         },
         {
           "id": "sezione-8",
-          "page": 10,
+          "page": 11,
           "title": "Bao"
         },
         {
           "id": "sezione-9",
-          "page": 11,
+          "page": 12,
           "title": "Cache coloring"
         },
         {
           "id": "sezione-10",
-          "page": 12,
+          "page": 13,
           "title": "Cockpit e prove di guasto"
         }
       ]
@@ -920,9 +920,9 @@
       "document": {
         "id": "aos-lezione-07-appunti",
         "title": "Appunti - Lezione 7 - Gestione della memoria",
-        "filename": "Appunti_AOS_Lezione-07.pdf",
-        "fingerprint": "17b6831926bfef9b89c6f5a6a78dc081c065ebb17e75e537eb4946e458f52c09",
-        "pages": 19
+        "filename": "Appunti_AOS_Lezione-07-rigenerata.pdf",
+        "fingerprint": "62f620afe2ed8e0543629ef99616efd611bf04e50fe6d31db822cfbf1898af5d",
+        "pages": 20
       },
       "sections": [
         {
@@ -962,7 +962,7 @@
         },
         {
           "id": "sezione-8",
-          "page": 10,
+          "page": 11,
           "title": "Processo e page cache"
         },
         {
@@ -972,17 +972,17 @@
         },
         {
           "id": "sezione-10",
-          "page": 14,
+          "page": 15,
           "title": "Overcommit e ballooning"
         },
         {
           "id": "sezione-11",
-          "page": 15,
+          "page": 16,
           "title": "Jitter"
         },
         {
           "id": "sezione-12",
-          "page": 16,
+          "page": 17,
           "title": "Carichi time-critical"
         }
       ]

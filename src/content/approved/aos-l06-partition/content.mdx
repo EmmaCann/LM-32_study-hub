@@ -1,7 +1,15 @@
-## Quattro meccanismi del partizionamento
+## Chi può usare ciascun core?
 
-Le scene rendono visibili proprietà delle risorse e percorsi di comunicazione. Lo spostamento delle icone dei core rappresenta l'assegnazione a una cella; i core fisici non si muovono. Un fault della cella IVI non cede il core del cluster. Il riavvio richiede una politica di supervisione.
+Segui un core dall’avvio della root fino alla creazione delle celle. Lo spostamento dell’icona indica un cambio di assegnazione. Osserva il core del quadro strumenti quando si guasta l’IVI: conserva il proprio assegnatario. Per ripristinare l’IVI occorre invece l’intervento del supervisore.
 
-Il cockpit usa polling: il doorbell è una modalità alternativa di notifica. Il messaggio rimane nella regione condivisa; solo la notifica raggiunge il peer. Nel ring lo scrittore non attende e non cambia l'indice privato del lettore. Il lettore lento rileva i frame persi e si riallinea secondo la politica illustrativa scelta.
+## Dove si trova il frame quando suona il doorbell?
 
-Il modello cache riduce la LLC a quattro gruppi con una linea ciascuno per mostrare le espulsioni. I colori disgiunti riservano gruppi diversi; non sono una garanzia su bus, DRAM o tempi hardware. Tutte le scale e capacità ridotte servono a spiegare, non a misurare la piattaforma.
+Segui prima la scrittura del payload e poi la pubblicazione che lo rende disponibile. Al momento della notifica individua il messaggio: è già nella memoria condivisa. Nel cockpit il destinatario controlla periodicamente lo stato con il polling. Il doorbell illustra un altro modo per avvisarlo di controllare.
+
+## Quale lettore perde i frame?
+
+Prima che lo scrittore riusi uno slot, individua il prossimo frame atteso dal lettore lento. Dopo la sovrascrittura controlla se quel frame esiste ancora. Il produttore pubblica una volta sola per tutti; ogni lettore conserva il proprio indice e può quindi perdere un numero diverso di frame.
+
+## Perché due core distinti possono rallentarsi?
+
+Segui una linea della cella critica mentre il secondo carico riempie la cache. Confronta gli insiemi raggiungibili quando i colori si sovrappongono e quando sono disgiunti. In quest’ultimo caso il secondo carico non può espellere quella linea occupandone lo stesso insieme. Il modello riduce la cache a quattro gruppi da una linea e non misura la contesa su bus o DRAM.

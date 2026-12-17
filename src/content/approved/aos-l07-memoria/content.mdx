@@ -1,5 +1,15 @@
-﻿## Prevedi, prova, confronta
+## Segui una traduzione
 
-Scegli una scena e modifica le condizioni prima di riprodurla. Che cosa succede se un frame viene riusato troppo presto? Quattro pagine libere bastano per una richiesta contigua? Una scrittura su un mapping KSM modifica anche l’altro?
+Nel page walk individua l’offset prima e dopo la traduzione. Confronta poi il percorso nativo con quello guest: per leggere una voce della tabella guest occorre raggiungere la memoria che la contiene. Nel modello a quattro livelli per stadio, senza cache utili, conta 24 letture di traduzione e poi l’accesso al dato.
 
-Segui le identità degli oggetti e l’esito della prova. Per ballooning fermati anche al controllo del target prima della deflazione; per i walk confronta il totale includendo il dato. Le durate sono illustrative, non benchmark. La teoria completa rimane nel PDF locale.
+## Prevedi quando si può riusare un frame
+
+Nello shootdown fermati dopo la modifica della page table. Quale core potrebbe ancora usare la traduzione precedente? Segui l’invalidazione fino alla conferma prima di riutilizzare il frame. Nel buddy allocator cambia domanda: quattro pagine libere formano davvero il blocco allineato che serve? Cerca le coppie che possono fondersi.
+
+## Distingui memoria condivisa e memoria restituita
+
+Nella scena KSM osserva due mapping che leggono dallo stesso frame. Appena uno scrive, segui la copia privata e controlla che cosa legge l’altro. Nel ballooning segui invece il passaggio delle pagine al balloon driver e confronta la dimensione raggiunta con il target prima della deflazione.
+
+## Leggi la timeline rispetto alla deadline
+
+Confronta lo stesso lavoro con memoria preparata e con un fault o una compattazione durante il ciclo. Individua il passaggio che ritarda la conclusione e controlla se questa supera la scadenza. Le durate della scena servono a leggere il percorso e non sono tempi misurati sul tuo sistema.
