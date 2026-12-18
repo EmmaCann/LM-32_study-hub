@@ -38,7 +38,7 @@ for (const lesson of curriculum.lessons) {
   const document = lesson.document;
   if (!document) continue;
   const standardFilename = /^Appunti_(AOS|Algoritmi|CPP)_Lezione-\d+(?:-\d+)?\.pdf$/;
-  const realtimeFilename = /^Appunti_AOS_Lezione \d+(?:-\d+)? Realtime\.pdf$/;
+  const realtimeFilename = /^Appunti_AOS_Lezione \d+(?:-\d+)? Realtime(?:-rigenerata)?\.pdf$/;
   const regeneratedAosFilename = /^Appunti_AOS_Lezione-\d+(?:-\d+)?-rigenerata\.pdf$/;
   const allowedFilename =
     standardFilename.test(document.filename) ||

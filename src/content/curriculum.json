@@ -2625,7 +2625,7 @@
         {
           "topicId": "aos-l14-realtime",
           "simulationId": "cpu-deadline",
-          "page": 11,
+          "page": 12,
           "section": "Velocità della CPU, lock e deadline"
         }
       ],
@@ -2695,22 +2695,22 @@
         {
           "id": "periodici",
           "title": "Attivazioni e task periodici",
-          "page": 4
+          "page": 5
         },
         {
           "id": "wcet-criticita",
           "title": "WCET, criticità e sovraccarico",
-          "page": 6
+          "page": 7
         },
         {
           "id": "jitter",
           "title": "Jitter e altri vincoli temporali",
-          "page": 8
+          "page": 9
         },
         {
           "id": "precedenze",
           "title": "Precedenze e visione stereo",
-          "page": 9
+          "page": 10
         },
         {
           "id": "prevedibilita",
@@ -2720,25 +2720,25 @@
         {
           "id": "variabilita",
           "title": "Da dove viene la variabilità",
-          "page": 11
+          "page": 13
         },
         {
           "id": "garanzie",
           "title": "Progettare le garanzie",
-          "page": 12
+          "page": 14
         },
         {
           "id": "riferimenti",
           "title": "Riferimenti",
-          "page": 13
+          "page": 14
         }
       ],
       "document": {
         "id": "aos-lezione-14-appunti",
         "title": "Appunti - Lezione 1-2 Real-time",
-        "filename": "Appunti_AOS_Lezione 1-2 Realtime.pdf",
-        "fingerprint": "a537c90eef02d3d23b540ce5de2c0152c04b362b8a4e2eaab398aeab23579f8f",
-        "pages": 13
+        "filename": "Appunti_AOS_Lezione 1-2 Realtime-rigenerata.pdf",
+        "fingerprint": "a6c09d95b7d3b2c8fc029889a628c85309038041bf5973be8074a8d42c593c90",
+        "pages": 14
       }
     },
     {
@@ -2817,20 +2817,20 @@
         {
           "id": "edf-senza-preemption",
           "title": "EDF senza preemption",
-          "page": 8
+          "page": 9
         },
         {
           "id": "riferimenti",
           "title": "Riferimenti",
-          "page": 9
+          "page": 10
         }
       ],
       "document": {
         "id": "aos-lezione-15-appunti",
         "title": "Appunti - Lezione 3 Real-time - Scheduling dei job",
-        "filename": "Appunti_AOS_Lezione 3 Realtime.pdf",
-        "fingerprint": "39ab15fcf49ea426ab453b08c0c6ae637f6eebd3d51571f119b42b31dd0fcccf",
-        "pages": 9
+        "filename": "Appunti_AOS_Lezione 3 Realtime-rigenerata.pdf",
+        "fingerprint": "b5efa2b2aebd9928d4d4733f16ac094afe5754fb0c809a07b6339dcb252773f3",
+        "pages": 10
       }
     },
     {

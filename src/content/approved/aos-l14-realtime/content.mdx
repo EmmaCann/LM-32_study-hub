@@ -1,3 +1,7 @@
-## Velocità della CPU, lock e deadline
+## Chi possiede il lock al rilascio del job prioritario?
 
-Confronta due tracce di scheduling con la stessa deadline e un lock condiviso.
+Nella traccia a velocità normale, cerca il rilascio di τ₁ a t = 2. In quel momento τ₂ deve ancora acquisire il lock. Segui τ₁ fino al completamento a t = 8 e confrontalo con la deadline assoluta a t = 9.
+
+Passa alla CPU a velocità doppia. Questa volta τ₂ entra nella sezione protetta a t = 1,5. Quando τ₁ chiede la risorsa a t = 3, deve aspettare che τ₂ la rilasci a t = 8,5. Individua il completamento a t = 10,5: quanto dura la risposta a partire dal rilascio?
+
+La risposta passa da 6 a 8,5 unità di tempo, mentre il lavoro proprio di τ₁ passa da 6 a 3. I 5,5 di differenza fra lavoro e risposta nella seconda traccia corrispondono al blocco. Le due tracce usano gli stessi rilasci, priorità e deadline.

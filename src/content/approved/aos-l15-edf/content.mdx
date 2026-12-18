@@ -1,1 +1,9 @@
-Scegli uno scenario e una strategia, poi avanza lungo la timeline. Segui i job pronti, il lavoro residuo e le scadenze. Il modello usa una CPU e tempi interi.
+## Chi ottiene la CPU al prossimo rilascio?
+
+Nello scenario di preemption, fermati a t = 1. J1 ha ricevuto una sola unità di CPU e gli restano due unità. Arriva J2, con deadline 4. Prima di avanzare, prevedi chi userà il processore. Con EDF preemptive J2 può partire subito; senza preemption deve aspettare che J1 termini. Controlla in quale traccia J2 completa entro la sua deadline.
+
+## Quando conviene attendere?
+
+Passa allo scenario di idle pianificato. A t = 0 è pronto soltanto J1 e il suo costo è 5. J2 arriva a t = 2, richiede 2 unità e deve terminare entro t = 5. Se J1 parte subito e non può essere interrotto, J2 termina a 7. Lasciando libera la CPU fino a 2, J2 termina a 4 e J1 a 9, entro la sua deadline a 10.
+
+Confronta anche la strategia preemptive: può usare le prime due unità per J1 e cedere la CPU quando arriva J2. Spiega quale ipotesi cambia fra le tracce. L’attesa pianificata sfrutta la conoscenza dell’arrivo futuro.
