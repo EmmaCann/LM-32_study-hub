@@ -1,7 +1,9 @@
-## Scegli il confronto
+## Quale byte leggerà il secondo descrittore?
 
-Nel primo esperimento confronta due open indipendenti con due descrittori collegati da dup. Osserva i cursori sul buffer condiviso: EOF non cancella i dati. Nel secondo fai fallire la creazione della classe e segui i rilasci.
+Prima della prima lettura individua il messaggio nel buffer e la posizione di ciascun lettore. Con due open indipendenti, avanza il primo lettore e prevedi quale byte leggerà il secondo. Ripeti con dup: i descrittori rimandano ora alla stessa descrizione aperta. All’EOF controlla che il messaggio sia ancora presente.
 
-## Completa il codice
+## Dove comincia il rollback?
 
-Le esercitazioni sono disponibili anche nel [Playground AOS](/aos/playground). Il correttore confronta i campi richiesti: non compila ne esegue syscall Linux.
+Fai fallire class_create. Al momento dell’errore individua le due risorse già acquisite: il numero di dispositivo e la cdev. Prevedi quale verrà rilasciata per prima e segui le etichette del ramo di errore. Confronta il percorso con la rimozione dopo un caricamento riuscito, quando esistono anche la classe e il dispositivo pubblicato.
+
+Gli esercizi sui frammenti di codice sono disponibili anche nel [Playground AOS](/aos/playground). Il correttore controlla i campi richiesti senza compilare il modulo.

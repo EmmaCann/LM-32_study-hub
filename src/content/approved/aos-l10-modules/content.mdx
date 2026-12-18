@@ -1,9 +1,9 @@
-## Scegli il tuo esperimento
+## Segui un caricamento
 
-Qui puoi seguire un oggetto .ko dal disco al kernel, cambiare l'esito dei controlli, ricaricare un consumer e confrontare due aggiornamenti concorrenti. Gli altri modelli sono nella sezione [Simulazioni](/simulazioni); il playground AOS è riservato alle esercitazioni di codice.
+Fermati alla chiamata di init e scegli un esito. Se init fallisce, osserva quali risorse devono essere già state rilasciate prima del ritorno. Nel percorso riuscito cambia il parametro name mentre il modulo è attivo: prevedi quale nome leggerà exit e se appariranno nuovi saluti.
 
-## Prevedi, poi osserva
+## Chi conserva i ticket?
 
-Se init fallisce, exit non viene chiamata. Se cambia name a runtime, init non riparte. Se consumer mantiene un riferimento, provider non può essere rimosso. Due chiamate non significano Used by uguale a due.
+Carica il consumer con il provider appena inizializzato: due chiamate portano il contatore a 2. Rimuovi solo il consumer. Prima di ricaricarlo, indica dove si trova ancora il 2. Confronta i ticket successivi con il numero di moduli che dipendono dal provider.
 
-Il modello del contatore mostra un interleaving possibile: la RMW atomica protegge l'intera operazione, non soltanto la scrittura. Il lucchetto è una rappresentazione della semantica, non un mutex aggiunto al codice. Nessun modulo Linux viene compilato, caricato o eseguito dal browser.
+Nella scena concorrente segui i valori letti dai due chiamanti prima delle scritture. Confronta l’incremento ordinario con la lettura-modifica-scrittura atomica. Il laboratorio simula questi percorsi nel browser.

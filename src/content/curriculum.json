@@ -1267,7 +1267,7 @@
         {
           "topicId": "aos-l10-modules",
           "simulationId": "moduli",
-          "page": 8,
+          "page": 7,
           "section": "Ciclo di vita del modulo e laboratorio"
         }
       ],
@@ -1325,8 +1325,8 @@
       "document": {
         "id": "aos-lezione-11-appunti",
         "title": "Appunti - Lezione 11 - Moduli kernel",
-        "filename": "Appunti_AOS_Lezione-11.pdf",
-        "fingerprint": "f632e2aa3ae510c63f99c512acc081edfc2898c240432bcc90b7fb76b07f59a1",
+        "filename": "Appunti_AOS_Lezione-11-rigenerata.pdf",
+        "fingerprint": "88350acaf5009631cdd217298ee5479962112b04d66b2d8e56658ebd54105c0e",
         "pages": 17
       },
       "sections": [
@@ -1342,7 +1342,7 @@
         },
         {
           "id": "sezione-3",
-          "page": 4,
+          "page": 3,
           "title": "Vincoli del codice kernel"
         },
         {
@@ -1357,7 +1357,7 @@
         },
         {
           "id": "sezione-6",
-          "page": 8,
+          "page": 7,
           "title": "Inizializzazione e rimozione"
         },
         {
@@ -2513,7 +2513,7 @@
         {
           "id": "sezione-8",
           "title": "Write: sostituire un messaggio",
-          "page": 9
+          "page": 10
         },
         {
           "id": "sezione-9",
@@ -2523,14 +2523,14 @@
         {
           "id": "sezione-10",
           "title": "Limiti e seguito della lezione",
-          "page": 12
+          "page": 13
         }
       ],
       "document": {
         "id": "aos-lezione-12-appunti",
         "title": "Appunti - Lezione 12 - Driver mailbox",
-        "filename": "Appunti_AOS_Lezione-12.pdf",
-        "fingerprint": "fa79059e800c20b7f5c7bbd58939d1499a03163a7b96b739db51236f642b30fd",
+        "filename": "Appunti_AOS_Lezione-12-rigenerata.pdf",
+        "fingerprint": "0424795de5da9ccd2d981f94ad9a3752449e6df48f7fc3eb7d63507bbda2bfb7",
         "pages": 13
       }
     },
@@ -2584,12 +2584,12 @@
         {
           "id": "interrupt",
           "title": "Dalla linea IRQ al thread del driver",
-          "page": 3
+          "page": 4
         },
         {
           "id": "io-bloccante",
           "title": "I/O bloccante e wait queue",
-          "page": 4
+          "page": 5
         },
         {
           "id": "laboratorio",
@@ -2600,9 +2600,9 @@
       "document": {
         "id": "aos-lezione-13-appunti",
         "title": "Appunti - Lezione 13 - Dispositivi, concorrenza e interrupt",
-        "filename": "Appunti_AOS_Lezione-13.pdf",
-        "fingerprint": "d6f86be413c1a67d8704afe29dad9424309ec36a3bde9b55966d62fd9ea82c74",
-        "pages": 7
+        "filename": "Appunti_AOS_Lezione-13-rigenerata.pdf",
+        "fingerprint": "7d41e8738e76dee0d782d865c67c3251d5eebe3b45ea88f422dd08936b78a2b7",
+        "pages": 9
       }
     },
     {

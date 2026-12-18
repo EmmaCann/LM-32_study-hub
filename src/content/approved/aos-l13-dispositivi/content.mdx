@@ -1,3 +1,5 @@
-## Dal sensore al lettore
+## Segui una misura dal sensore al lettore
 
-Segui un campione dal GPIO al thread IRQ e alla wait queue.
+Al fronte sul GPIO, fermati e individua che cosa conosce il driver: il sensore ha segnalato una misura pronta, ma il valore in millimetri deve ancora essere letto via I²C. Avanza al thread IRQ. Perché la lettura avviene qui? Il trasferimento sul bus può richiedere un’attesa durante la quale il thread viene sospeso.
+
+Segui il momento in cui il driver scrive il campione e pubblica il flag di disponibilità. Il successivo wake-up rende il processo in attesa eseguibile; la copia in user space avviene quando read riprende e verifica la condizione. Se due lettori vogliono lo stesso campione, quale passaggio deve essere protetto per assegnarlo a uno solo?
