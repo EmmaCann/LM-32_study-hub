@@ -2990,30 +2990,30 @@
         {
           "id": "confronto-rm-edf",
           "title": "Lo stesso carico con RM ed EDF",
-          "page": 4
+          "page": 5
         },
         {
           "id": "fasi",
           "title": "Fasi e istante critico",
-          "page": 5
+          "page": 6
         },
         {
           "id": "garanzia",
           "title": "Utilizzazione e test di garanzia",
-          "page": 6
+          "page": 7
         },
         {
           "id": "esercizi",
           "title": "Esercizi assegnati e riferimenti",
-          "page": 7
+          "page": 8
         }
       ],
       "document": {
         "id": "aos-lezione-4-realtime-appunti",
         "title": "Appunti - Lezione 4 Real-time - Scheduling periodico",
-        "filename": "Appunti_AOS_Lezione 4 Realtime.pdf",
-        "fingerprint": "19dfd24f4c50c52c3223752d841c353d57f9b4fa2247cad1f71eeff1ff5721a9",
-        "pages": 7
+        "filename": "Appunti_AOS_Lezione 4 Realtime-rigenerata.pdf",
+        "fingerprint": "d3d6d6fd49901147e4e8a3a57cccf57b1ba0f48d166fc52adf8392c6ccd5d6d2",
+        "pages": 8
       }
     },
     {
