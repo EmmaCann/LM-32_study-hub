@@ -148,6 +148,7 @@ export const simulationSchema = z
       'algoritmi-btree-operations',
       'algoritmi-union-find',
       'algoritmi-graph-traversal',
+      'algoritmi-paths',
       'algoritmi-multipop',
       'algoritmi-order-statistic',
       'algoritmi-bst-cost',

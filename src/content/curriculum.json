@@ -4301,6 +4301,88 @@
         }
       ],
       "sections": []
+    },
+    {
+      "id": "algoritmi-lezione-12",
+      "subject": "algoritmi",
+      "chapter": "Percorso principale",
+      "order": 12,
+      "title": "Lezione 12 - Cammini minimi nei grafi pesati",
+      "description": "Rilassamenti da una sorgente e distanze fra tutte le coppie.",
+      "objectives": [
+        "Seguire il rilassamento con Bellman–Ford e Dijkstra.",
+        "Ricostruire un cammino con Floyd–Warshall."
+      ],
+      "availability": "ready",
+      "topicIds": [
+        "algoritmi-l12-cammini-minimi"
+      ],
+      "theory": [
+        {
+          "topicId": "algoritmi-l12-cammini-minimi",
+          "simulationId": "rilassamenti",
+          "page": 2,
+          "section": "Il rilassamento"
+        },
+        {
+          "topicId": "algoritmi-l12-cammini-minimi",
+          "simulationId": "floyd-warshall",
+          "page": 4,
+          "section": "Floyd–Warshall"
+        }
+      ],
+      "activities": [
+        {
+          "id": "peso-negativo",
+          "type": "choice",
+          "title": "Un vertice estratto troppo presto",
+          "prompt": "Quale ipotesi consente a Dijkstra di rendere definitiva la minima stima in coda?",
+          "options": [
+            "Tutti i pesi sono non negativi",
+            "Il grafo è aciclico",
+            "La sorgente ha un solo arco uscente"
+          ],
+          "answer": "Tutti i pesi sono non negativi",
+          "explanation": "Con pesi non negativi, proseguire lungo un cammino non riduce il costo del prefisso.",
+          "hints": [
+            "Pensa a cosa può fare un arco di peso −4."
+          ]
+        }
+      ],
+      "document": {
+        "id": "algoritmi-lezione-12-appunti",
+        "title": "Lezione 12 - Cammini minimi nei grafi pesati",
+        "filename": "Appunti_Algoritmi_Lezione-12.pdf",
+        "fingerprint": "7742acb97823d36f88c2e0f0bfbb38d2c0d7f2fcb071219e3575ebc4bfa24a3f",
+        "pages": 5
+      },
+      "sections": [
+        {
+          "id": "distanza",
+          "title": "Distanza",
+          "page": 1
+        },
+        {
+          "id": "relax",
+          "title": "Rilassamento e Bellman–Ford",
+          "page": 2
+        },
+        {
+          "id": "dijkstra",
+          "title": "Dijkstra",
+          "page": 3
+        },
+        {
+          "id": "floyd",
+          "title": "Floyd–Warshall",
+          "page": 4
+        },
+        {
+          "id": "riepilogo",
+          "title": "Confronto",
+          "page": 5
+        }
+      ]
     }
   ]
 }

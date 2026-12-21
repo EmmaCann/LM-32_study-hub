@@ -1,0 +1,14 @@
+[
+  {
+    "id": "rilassamenti",
+    "component": "algoritmi-paths",
+    "title": "Bellman–Ford e Dijkstra",
+    "description": "Confronta stime e predecessori sui tre archi."
+  },
+  {
+    "id": "floyd-warshall",
+    "component": "algoritmi-paths",
+    "title": "Floyd–Warshall",
+    "description": "Segui le fasi della matrice e ricostruisci il cammino."
+  }
+]
