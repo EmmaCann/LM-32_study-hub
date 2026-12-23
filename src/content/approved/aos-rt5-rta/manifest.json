@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "aos-rt5-rta",
+  "subject": "aos",
+  "chapter": {
+    "id": "lezione-5-realtime",
+    "title": "Lezione 5 Real-time - Analisi dei tempi di risposta",
+    "order": 5
+  },
+  "slug": "response-time-analysis",
+  "title": "Response Time Analysis",
+  "description": "Segui i rilasci nella finestra di interferenza e verifica quando un task termina entro la deadline.",
+  "order": 1,
+  "demo": false,
+  "updated": "2026-12-22",
+  "revision": 1,
+  "review": {
+    "status": "approved",
+    "reviewer": "Revisione didattica per lo Study Hub",
+    "sources": [
+      "Modelli ed esempi originali di scheduling AOS."
+    ]
+  },
+  "assets": []
+}

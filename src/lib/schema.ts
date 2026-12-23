@@ -166,6 +166,7 @@ export const simulationSchema = z
       'aos-edf',
       'aos-ebpf',
       'aos-periodic',
+      'aos-rta',
       'aos-bratley',
       'aos-flags',
       'aos-cpu-cache',

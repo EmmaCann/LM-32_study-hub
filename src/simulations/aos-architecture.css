@@ -40,3 +40,9 @@
 .architectural-player .scene-node.node-lit>rect:first-child{fill:transparent;stroke:none}
 .architectural-player [stroke="#268c85"],.architectural-player [stroke="#328d83"]{stroke:var(--visual-teal)}
 .architectural-player [fill="#268c85"],.architectural-player [fill="#328d83"]{fill:var(--visual-teal)}
+
+@media (prefers-reduced-motion: reduce) {
+  .aos-scene .rta-window {
+    transition: none !important;
+  }
+}

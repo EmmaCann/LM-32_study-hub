@@ -3017,6 +3017,77 @@
       }
     },
     {
+      "id": "aos-lezione-5-realtime",
+      "subject": "aos",
+      "chapter": "Real-time",
+      "order": 5,
+      "title": "Lezione 5 Real-time - Deadline Monotonic e tempi di risposta",
+      "description": "Conta le interferenze all’istante critico e verifica le deadline con la RTA.",
+      "objectives": [
+        "Distinguere il periodo dalla deadline relativa nell’assegnazione delle priorità.",
+        "Calcolare il tempo di risposta nel caso peggiore con la ricorrenza."
+      ],
+      "availability": "ready",
+      "topicIds": [
+        "aos-rt5-rta"
+      ],
+      "theory": [
+        {
+          "topicId": "aos-rt5-rta",
+          "simulationId": "finestra-rta",
+          "page": 3,
+          "section": "Response Time Analysis"
+        }
+      ],
+      "activities": [
+        {
+          "id": "rta-rilascio-al-bordo",
+          "type": "choice",
+          "title": "Rilascio sul bordo della finestra",
+          "prompt": "Un task più prioritario ha periodo 4 e rilasci a 0, 4 e 8. Quanti job entrano nella finestra [0, 8)?",
+          "options": [
+            "Uno",
+            "Due",
+            "Tre"
+          ],
+          "answer": "Due",
+          "explanation": "Si contano i rilasci a 0 e a 4. Il rilascio a 8 coincide con il bordo destro, che è escluso.",
+          "hints": [
+            "Individua i rilasci strettamente precedenti alla fine della finestra."
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "deadline-vincolate",
+          "title": "Deadline vincolate e priorità fisse",
+          "page": 1
+        },
+        {
+          "id": "interferenza",
+          "title": "Dal carico medio all’interferenza",
+          "page": 2
+        },
+        {
+          "id": "rta",
+          "title": "Response Time Analysis",
+          "page": 3
+        },
+        {
+          "id": "quattro-task",
+          "title": "Esempio a quattro task",
+          "page": 4
+        }
+      ],
+      "document": {
+        "id": "aos-lezione-5-realtime-appunti",
+        "title": "Appunti - Lezione 5 Real-time - Deadline Monotonic e tempi di risposta",
+        "filename": "Appunti_AOS_Lezione 5 Realtime.pdf",
+        "fingerprint": "e421d57ff0d024999d41ef45819474e55ea8da8a2ee7700e195c5add81aba3cf",
+        "pages": 5
+      }
+    },
+    {
       "id": "algoritmi-lezione-07",
       "subject": "algoritmi",
       "chapter": "Percorso principale",

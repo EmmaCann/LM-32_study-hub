@@ -1,0 +1,8 @@
+[
+  {
+    "id": "finestra-rta",
+    "component": "aos-rta",
+    "title": "Finestra di interferenza e tempo di risposta",
+    "description": "Avanza nella ricorrenza e confronta le deadline 9 e 8 sullo stesso carico."
+  }
+]
