@@ -3088,6 +3088,98 @@
       }
     },
     {
+      "id": "aos-lezione-6-realtime",
+      "subject": "aos",
+      "chapter": "Real-time",
+      "order": 6,
+      "title": "Lezione 6 Real-time - Risorse condivise e inversione di priorità",
+      "description": "Confronta le priorità attive e segui le richieste di accesso a risorse condivise.",
+      "objectives": [
+        "Distinguere blocco diretto, push-through e blocco per tetto.",
+        "Calcolare un limite di blocco e inserirlo nella RTA."
+      ],
+      "availability": "ready",
+      "topicIds": [
+        "aos-rt6-locks"
+      ],
+      "theory": [
+        {
+          "topicId": "aos-rt6-locks",
+          "simulationId": "inversione",
+          "page": 2,
+          "section": "Inversione di priorità"
+        },
+        {
+          "topicId": "aos-rt6-locks",
+          "simulationId": "lock-annidati",
+          "page": 7,
+          "section": "Priority Ceiling Protocol (PCP)"
+        }
+      ],
+      "activities": [
+        {
+          "id": "pcp-tetto-uguale",
+          "type": "choice",
+          "title": "Una risorsa libera",
+          "prompt": "A è libero. Un altro task possiede B con tetto P1. Un task a priorità P1 chiede A con PCP. Che cosa succede?",
+          "options": [
+            "Acquisisce A",
+            "Si blocca per il tetto di B",
+            "Si blocca perché A è occupato"
+          ],
+          "answer": "Si blocca per il tetto di B",
+          "explanation": "P1 è uguale al tetto di B. Il PCP richiede una priorità strettamente superiore ai tetti dei lock altrui.",
+          "hints": [
+            "Controlla il confronto stretto con il tetto di B."
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "mutua-esclusione",
+          "title": "Mutua esclusione e tempo di risposta",
+          "page": 1
+        },
+        {
+          "id": "inversione",
+          "title": "Inversione di priorità",
+          "page": 2
+        },
+        {
+          "id": "preventivi",
+          "title": "Protocolli preventivi",
+          "page": 3
+        },
+        {
+          "id": "pip",
+          "title": "Priority Inheritance Protocol (PIP)",
+          "page": 4
+        },
+        {
+          "id": "limiti",
+          "title": "I limiti dell’ereditarietà",
+          "page": 6
+        },
+        {
+          "id": "pcp",
+          "title": "Priority Ceiling Protocol (PCP)",
+          "page": 7
+        },
+        {
+          "id": "garanzia",
+          "title": "Garanzia di schedulabilità con blocco",
+          "page": 8
+        }
+      ],
+      "document": {
+        "id": "aos-lezione-6-realtime-appunti",
+        "title": "Appunti - Lezione 6 Real-time - Risorse condivise e inversione di priorità",
+        "filename": "Appunti_AOS_Lezione 6 Realtime.pdf",
+        "fingerprint": "688a85b667789926ba46af918c81e605f2987c6ba3dc6c406149d67e0fd1e2a2",
+        "pages": 10
+      }
+    },
+    {
       "id": "algoritmi-lezione-07",
       "subject": "algoritmi",
       "chapter": "Percorso principale",

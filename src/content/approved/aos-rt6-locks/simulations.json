@@ -1,0 +1,14 @@
+[
+  {
+    "id": "inversione",
+    "component": "aos-locks",
+    "title": "Priorità, lock e attese",
+    "description": "Confronta il mutex ordinario con NPP, HLP, PIP e PCP."
+  },
+  {
+    "id": "lock-annidati",
+    "component": "aos-locks",
+    "title": "Deadlock e controllo del tetto",
+    "description": "Segui le acquisizioni in ordine opposto con PIP e PCP."
+  }
+]

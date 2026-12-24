@@ -252,10 +252,10 @@ test('AOS e Real-time hanno elenchi e navigazione tra lezioni separati', async (
     .getByRole('link', { name: 'Real-time', exact: true })
     .click();
   await expect(page).toHaveURL(/\/aos\/realtime$/);
-  await expect(map.locator('.map-node')).toHaveText(['01', '03', '04', '05']);
+  await expect(map.locator('.map-node')).toHaveText(['01', '03', '04', '05', '06']);
   await map.getByRole('link', { name: /Lezione 3 Real-time/ }).click();
   const select = page.getByLabel('Cambia lezione');
-  await expect(select.locator('option')).toHaveCount(4);
+  await expect(select.locator('option')).toHaveCount(5);
   await expect(page.getByRole('link', { name: 'Il percorso', exact: true })).toHaveAttribute(
     'href',
     '/aos/realtime',
@@ -277,7 +277,7 @@ test('AOS e Real-time hanno elenchi e navigazione tra lezioni separati', async (
 
   await page.goto('/percorso');
   await page.getByRole('button', { name: 'Real-time', exact: true }).click();
-  await expect(map.locator('.map-node')).toHaveText(['01', '03', '04', '05']);
+  await expect(map.locator('.map-node')).toHaveText(['01', '03', '04', '05', '06']);
 });
 
 test('AOS Realtime 4: appunti, confronto RM/DM/EDF e potatura di Bratley', async ({ page }) => {

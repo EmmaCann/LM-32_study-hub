@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "aos-rt6-locks",
+  "subject": "aos",
+  "chapter": {
+    "id": "lezione-6-realtime",
+    "title": "Lezione 6 Real-time - Risorse condivise e inversione di priorità",
+    "order": 6
+  },
+  "slug": "risorse-condivise",
+  "title": "Risorse condivise e protocolli di accesso",
+  "description": "Confronta le priorità attive e segui le richieste di accesso a risorse condivise.",
+  "order": 1,
+  "demo": false,
+  "updated": "2026-12-24",
+  "revision": 1,
+  "review": {
+    "status": "approved",
+    "reviewer": "Revisione didattica per lo Study Hub",
+    "sources": [
+      "Modelli ed esempi originali di scheduling AOS."
+    ]
+  },
+  "assets": []
+}

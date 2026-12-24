@@ -33,6 +33,7 @@ test('AOS e Real-time usano numerazioni distinte e la ripresa resta nel percorso
     ['aos-lezione-15', 3],
     ['aos-lezione-4-realtime', 4],
     ['aos-lezione-5-realtime', 5],
+    ['aos-lezione-6-realtime', 6],
   ]);
   const ebpf = lessons.find((lesson) => lesson.id === 'aos-lezione-15-ebpf')!;
   assert.equal(ebpf.order, 15);
